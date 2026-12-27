@@ -50,6 +50,7 @@ header .btn{padding:10px 18px}
 .times{position:relative;margin-top:-64px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(11,59,62,.16);padding:26px 28px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;align-items:center}
 .times #status{font-size:24px;line-height:1.25;font-weight:680}
 .times p+p{color:var(--soft);margin-top:4px}
+.times .leave{color:#8a4b00;font-weight:600;margin:0}
 #day{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sit{border:1.5px solid var(--rule);border-radius:8px;background:#fff;text-align:left;padding:12px 16px;cursor:pointer;line-height:1.35}
 .sit b{display:block;font-weight:650}
@@ -94,6 +95,19 @@ legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
 .done b{font-size:21px;display:block;line-height:1.3;margin-bottom:4px}
 .done{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--sun)}
 
+.demo a{font-weight:650;margin-left:8px}
+.trackrow{align-items:start}
+.trackin{display:flex;gap:10px}
+.trackin input{flex:1;min-width:0;height:50px;border:1.5px solid #86a0a2;border-radius:8px;padding:0 14px;text-transform:uppercase;background:#fff}
+#tform{margin-top:24px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px 26px}
+.card .token{font-size:24px;font-weight:680;color:var(--teal);margin-top:6px;line-height:1.3}
+.line{margin:16px 0 6px}
+.line li{position:relative;padding:0 0 16px 30px;color:#5f7476}
+.line li::before{content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid #86a0a2;background:#fff;z-index:1}
+.line li:not(:last-child)::after{content:"";position:absolute;left:10px;top:12px;bottom:-8px;width:2px;background:var(--rule)}
+.line .ok{color:var(--ink)}.line .ok::before{background:var(--teal);border-color:var(--teal)}
+.line [aria-current]{font-weight:650}
 .about{border-top:1px solid var(--rule)}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
 .facts{margin-top:26px}
@@ -154,7 +168,7 @@ footer dd{overflow-wrap:anywhere}
   <div class="photo">{{photo}}</div>
 </div></div>
 <div class="wrap"><div class="times">
-  <div><p id="status" role="status"></p><p>{{clinic}}. Monday to Saturday.</p></div>
+  <div><p id="status" role="status"></p><p>{{clinic}}. Monday to Saturday.</p><p id="leave" class="leave"></p></div>
   <div id="day"></div>
 </div></div>
 
@@ -199,6 +213,12 @@ footer dd{overflow-wrap:anywhere}
   </form>
 </div></section>
 
+<section id="track" class="how"><div class="wrap two trackrow">
+  <div><h2>Track your appointment</h2><p class="lead">Enter the booking code from your WhatsApp message.</p>
+    <form id="tform" novalidate><label class="lab" for="tcode">Booking code</label><div class="trackin"><input id="tcode" placeholder="SJ-0000" autocomplete="off" maxlength="12"><button class="btn">Check status</button></div></form></div>
+  <div id="result" role="status"></div>
+</div></section>
+
 <section id="about" class="about"><div class="wrap two">
   <div>
     <h2>About Dr. Jena</h2>
@@ -230,27 +250,34 @@ footer dd{overflow-wrap:anywhere}
 </div></footer>
 <div class="bar"><a class="btn line" href="tel:{{tel}}">Call</a><a class="btn" href="#book">Book a visit</a></div>
 <script>
-const WHATSAPP = {{whatsappJson}}, SITTINGS = {{sittingsJson}}, CLOSED = {{closedJson}};
+const WHATSAPP = {{whatsappJson}}, CLOSED = {{closedJson}}, SAMPLE = {{sampleJson}};
+// Sample only: this browser tab remembers test bookings so the clinic board can show them
+const load = (k,d) => { try { return SAMPLE && JSON.parse(sessionStorage.getItem(k)) || d } catch(e) { return d } };
+const save = (k,v) => { try { if(SAMPLE) sessionStorage.setItem(k,JSON.stringify(v)) } catch(e) {} };
+const SITTINGS = load("sampleSittings", {{sittingsJson}}), LEAVE = load("sampleLeave", []);
+const iso = d => d.toISOString().slice(0,10);
 const $ = id => document.getElementById(id);
 // Clinic clock: always India time
 const ist = () => new Date(Date.now() + 330*60000);
 const hourNow = () => ist().getUTCHours() + ist().getUTCMinutes()/60;
 const dayAt = n => { const d = ist(); d.setUTCDate(d.getUTCDate()+n); return d; };
-const isClosed = d => CLOSED.includes(d.getUTCDay());
+const isClosed = d => CLOSED.includes(d.getUTCDay()) || LEAVE.includes(iso(d));
 const fmt = (d,o) => d.toLocaleDateString("en-IN",{...o,timeZone:"UTC"});
-const start = s => s.text.split(" to ")[0] + (s.from<12?" am":" pm");
+const start = s => { const a = s.text.split(" to ")[0]; return /m$/.test(a) ? a : a + (s.from<12?" am":" pm"); };
 let pick = null, sent = false;
 // Short code that ties the WhatsApp message to the clinic's reply
 const newCode = () => "SJ-" + (1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000);
 let code = newCode();
 function nextSitting(){
-  for(let n=0;n<8;n++){ if(isClosed(dayAt(n))) continue;
+  for(let n=0;n<120;n++){ if(isClosed(dayAt(n))) continue;
     const i = SITTINGS.findIndex(s => n>0 || s.to > hourNow()); if(i>=0) return {day:n,sit:i}; }
 }
 function drawDay(){
   const h = hourNow(), nxt = nextSitting(), s = SITTINGS[nxt.sit], live = nxt.day===0 && s.from<=h;
   $("status").textContent = (live ? "Consulting now, until "+s.text.split(" to ")[1]
-    : "Next consultation "+(nxt.day===0?"today":nxt.day===1?"tomorrow":"on "+fmt(dayAt(nxt.day),{weekday:"long"}))+" at "+start(s)).replace(/ (?=[ap]m)/g,"\u00a0");
+    : "Next consultation "+(nxt.day===0?"today":nxt.day===1?"tomorrow":"on "+fmt(dayAt(nxt.day),nxt.day<7?{weekday:"long"}:{day:"numeric",month:"long"}))+" at "+start(s)).replace(/ (?=[ap]m)/g,"\u00a0");
+  const off = LEAVE.filter(x=>x>=iso(ist())).sort().map(x=>fmt(new Date(x+"T00:00:00Z"),{day:"numeric",month:"long"}));
+  $("leave").textContent = off.length ? "On leave: "+off.join(", ")+"." : "";
   $("day").replaceChildren(...SITTINGS.map((x,i)=>{
     const b = document.createElement("button"); b.type="button"; b.className="sit"+(i===nxt.sit?" next":"");
     b.innerHTML = "<b>"+x.name+"</b>"+x.text;
@@ -287,11 +314,29 @@ $("form").addEventListener("submit",e=>{ e.preventDefault();
   if(!$("name").value.trim()){ $("err").textContent="Enter the patient's name so the clinic knows who is coming."; $("name").focus(); return; }
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent($("msg").textContent),"_blank","noopener");
   sent = true;
+  if(SAMPLE){ const all=load("sampleBookings",[]);
+    if(!all.some(x=>x.code===code)) all.push({code, name:$("name").value.trim().slice(0,60), type:document.querySelector("[name=type]:checked").value, seen:$("seen").value, date:iso(dayAt(pick.day)), sit:pick.sit, status:"requested"});
+    save("sampleBookings",all); }
+  $("tcode").value = code; $("result").replaceChildren();
   const d=document.createElement("div"), h=document.createElement("b"), t=document.createElement("p"); d.className="done";
   h.textContent="Your booking code is "+code;
   t.textContent = WHATSAPP ? "Send the message in WhatsApp. Your visit is confirmed when the clinic replies with this code."
     : "Sample: send the message to yourself to try it. On the real site it goes to the clinic, and the visit is confirmed when they reply with this code.";
   d.append(h,t); $("done").replaceChildren(d); });
+const STEPS = ["Request sent","Confirmed by the clinic","Arrived at the clinic","With the doctor","Visit complete"];
+const AT = {requested:0,booked:1,arrived:2,"in":3,seen:4};
+$("tform").addEventListener("submit",e=>{ e.preventDefault();
+  const typed=$("tcode").value.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^(SJ)?/,"SJ-"), b=load("sampleBookings",[]).find(x=>x.code===typed);
+  const box=document.createElement("div"); box.className="card";
+  const add=(tag,text,cls)=>{ const n=document.createElement(tag); n.textContent=text; if(cls) n.className=cls; box.append(n); return n; };
+  if(!b){ add("h3","No booking found with this code"); add("p","Check the code in your WhatsApp message, or call the clinic."); }
+  else { const s=SITTINGS[b.sit]; add("h3",fmt(new Date(b.date+"T00:00:00Z"),{weekday:"long",day:"numeric",month:"long"})+", "+s.text);
+    if(b.status==="missed") add("p","The clinic marked this visit as missed. Call the clinic to book again.");
+    else { if(b.token && b.status!=="seen") add("p","Token "+b.token+(b.status==="in"?". Please go in.":b.ahead?". "+b.ahead+(b.ahead===1?" patient":" patients")+" ahead of you.":". You are next."),"token");
+      const ol=document.createElement("ol"); ol.className="line"; STEPS.forEach((t,i)=>{ const li=document.createElement("li"); li.textContent=t; if(i<=AT[b.status]) li.className="ok"; if(i===AT[b.status]) li.setAttribute("aria-current","step"); ol.append(li); }); box.append(ol);
+      if(b.status==="requested") add("p","Waiting for the clinic to reply on WhatsApp."); } }
+  $("result").replaceChildren(box); });
+if(SAMPLE && location.protocol!=="file:" && $("board")) $("board").hidden=false;
 drawDay(); drawForm(); setInterval(drawDay,60000);
 </script>
 </body></html>

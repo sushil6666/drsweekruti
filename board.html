@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Clinic board for {{name}} (sample)</title>
+<style>
+@font-face{font-family:"Anek Latin";src:url({{font}}) format("woff2");font-weight:100 800;font-display:swap}
+:root{--teal:#0c7573;--deep:#0b3b3e;--tint:#e3f0f0;--pale:#f3f8f8;--ink:#10292c;--soft:#4c6467;--rule:#cbdcdc;--sun:#ffc94d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:400 17px/1.5 "Anek Latin","Segoe UI",sans-serif;color:var(--ink);background:var(--pale)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.demo{background:var(--sun);font-size:15px;padding:7px 0}.demo a{color:inherit;font-weight:650;margin-left:8px}
+header{background:var(--deep);color:#fff;padding:22px 0 0}
+header h1{font-size:28px;line-height:1.2;font-weight:680;letter-spacing:-.01em}
+header p{color:#c4dcdc}
+nav{display:flex;gap:4px;margin-top:18px}
+nav button{border:0;background:none;color:#dbeaea;padding:12px 18px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:600}
+nav button:hover{background:#17504f}
+nav button[aria-current]{background:var(--pale);color:var(--ink)}
+nav b{display:inline-block;min-width:22px;text-align:center;background:var(--sun);color:var(--ink);border-radius:11px;font-size:15px;line-height:22px;margin-left:6px;padding:0 6px}
+#main{padding-top:30px;padding-bottom:80px}
+h2{font-size:26px;line-height:1.2;font-weight:680;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:4px 0 20px;max-width:68ch}
+.btn{border:0;border-radius:7px;background:var(--teal);color:#fff;font-weight:600;padding:9px 15px;cursor:pointer;line-height:1.3}
+.btn:hover{background:#095c5a}
+.btn.line{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}.btn.line:hover{background:var(--tint)}
+.btn.quiet{background:none;color:var(--soft);padding:9px 8px;text-decoration:underline;text-underline-offset:.2em}.btn.quiet:hover{color:var(--ink)}
+.now{background:var(--teal);color:#fff;border-radius:14px;padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-bottom:24px}
+.now .tok{font-size:62px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.now h2{font-size:24px}.now div{flex:1;min-width:200px}.now p{color:#d9eeee}
+.now .btn{background:#fff;color:var(--teal)}.now .btn:hover{background:var(--tint)}
+.sits{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;align-items:start}
+.sits+.sits{margin-top:18px}
+@media (min-width:901px){.sits.wide .pt{grid-template-columns:34px minmax(0,1fr) auto;align-items:center}.sits.wide .pt .a{grid-column:3;margin:0}}
+.sitbox{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.sitbox summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sitbox summary::-webkit-details-marker{display:none}
+.sitbox summary b{font-size:20px;font-weight:680}.sitbox summary span{color:var(--soft)}
+.sitbox .count{padding:0 18px 12px;color:var(--soft);font-size:16px}
+.pt{border-top:1px solid var(--rule);padding:13px 18px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px}
+.pt .t{font-size:22px;font-weight:700;line-height:1.25;color:var(--teal)}
+.pt .n{font-weight:650;line-height:1.35;overflow-wrap:anywhere}.pt .i{color:var(--soft);font-size:16px}
+.pt .a{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.pt.in{background:var(--tint)}.pt.seen .n,.pt.missed .n,.pt.seen .t,.pt.missed .t{color:#5f7476;font-weight:500}
+.tag{font-weight:600;font-size:15px;border-radius:5px;padding:2px 8px;background:var(--pale)}
+.tag.arrived{background:#ffe9b3}.tag.in{background:var(--teal);color:#fff}.tag.missed{background:#f8dfe1;color:#8a1626}
+.list>li,.panel{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.req{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px}
+.req h3,.panel h3{font-size:20px;font-weight:680;line-height:1.3}
+.req .code{color:var(--teal);font-weight:650}
+.reply{background:#dff5d8;border-radius:10px 10px 2px 10px;padding:12px 15px;margin-bottom:12px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=date],input[type=time]{height:42px;border:1.5px solid #86a0a2;border-radius:7px;background:#fff;padding:0 10px}
+.empty{background:#fff;border:1px dashed #9db8b9;border-radius:12px;padding:28px;color:var(--soft)}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.tr{display:grid;grid-template-columns:100px 1fr 1fr;gap:10px;align-items:center;margin-top:12px}.tr input{width:100%}
+.panel .row{margin-top:14px}.err{color:#a3172b;font-weight:600;margin-top:10px;min-height:1.5em}
+.leave li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding:6px 0;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:9px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+@media (max-width:900px){.sits,.set,.req{grid-template-columns:minmax(0,1fr)!important}.req{gap:14px}}
+@media (max-width:620px){.wrap{padding:0 16px}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:14px}nav button{border-radius:8px;background:#17504f;padding:10px}.now{padding:18px 20px}.now .btn{width:100%}.tr{grid-template-columns:1fr 1fr}.tr span{grid-column:1/-1;margin-bottom:-6px}}
+</style></head>
+<body>
+<div class="demo"><div class="wrap">Sample board. Every patient here is invented, and nothing is saved.<a href="../">Back to the website</a></div></div>
+<header><div class="wrap"><h1>Clinic board</h1><p id="head"></p>
+<nav aria-label="Board"><button data-v="today">Today</button><button data-v="req">Requests</button><button data-v="fol">Follow-ups</button><button data-v="set">Timings and leave</button></nav></div></header>
+<main class="wrap" id="main"></main><div id="toast" role="status" hidden></div>
+<script>
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=(k,d)=>{try{return JSON.parse(sessionStorage.getItem(k))||d}catch(e){return d}}, save=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const CLOSED={{closedJson}}, DOC="{{name}}";
+let SIT=load("sampleSittings",{{sittingsJson}}), LEAVE=load("sampleLeave",[]);
+const ist=()=>new Date(Date.now()+330*60000), iso=d=>d.toISOString().slice(0,10), dayAt=n=>{const d=ist();d.setUTCDate(d.getUTCDate()+n);return d};
+const hour=()=>ist().getUTCHours()+ist().getUTCMinutes()/60, shut=d=>CLOSED.includes(d.getUTCDay())||LEAVE.includes(iso(d));
+const day=(x,o={weekday:"long",day:"numeric",month:"long"})=>new Date(x+"T00:00:00Z").toLocaleDateString("en-IN",{...o,timeZone:"UTC"});
+const openDays=(()=>{const a=[];for(let n=0;a.length<4&&n<120;n++){if(shut(dayAt(n))||(n===0&&SIT.every(s=>s.to<=hour())))continue;a.push(iso(dayAt(n)))}return a})();
+const DATE=openDays[0], isToday=DATE===iso(ist());
+let pid=0; const P=(n,f,v)=>({id:++pid,n,seen:f?"Follow-up visit":"First visit",type:v?"Video consultation":"Clinic visit",st:"booked"});
+const Q=[[P("Sample Patient A",1),P("Sample Patient B"),P("Sample Patient C",1),P("Sample Patient D",1,1)],
+ [P("Sample Patient E"),P("Sample Patient F",1),P("Sample Patient G",1),P("Sample Patient H"),P("Sample Patient J",1)],
+ [P("Sample Patient K",1),P("Sample Patient L",1),P("Sample Patient M"),P("Sample Patient N",1),P("Sample Patient O"),P("Sample Patient P",1,1)]];
+Q.forEach((q,i)=>{ if(!isToday||SIT[i].from>hour()) return;
+  if(SIT[i].to<=hour()) q.forEach((p,k)=>p.st=k===1?"missed":"seen"); else ["seen","in","arrived","arrived"].forEach((s,k)=>q[k].st=s); });
+const later=SIT.findIndex(s=>!isToday||s.to>hour()), lastSit=SIT.length-1;
+let R=[{code:"SJ-4186",name:"Sample Patient R",seen:"First visit",type:"Clinic visit",date:DATE,sit:lastSit},{code:"SJ-7350",name:"Sample Patient S",seen:"Follow-up visit",type:"Clinic visit",date:openDays[1],sit:0}];
+const web=load("sampleBookings",[]);
+web.forEach(b=>{ if(b.status==="requested") R.unshift({...b,web:1}); else if(b.date===DATE) Q[b.sit].push({id:++pid,n:b.name,seen:b.seen,type:b.type,st:b.status,code:b.code}); });
+let F=[["Sample Patient T",-2],["Sample Patient U",0],["Sample Patient V",3],["Sample Patient W",6]].map(([n,d])=>({n,d,done:0}));
+let view=R.some(r=>r.web)?"req":"today", timer;
+const toast=t=>{$("toast").textContent=t;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,3200)};
+const find=id=>Q.flat().find(p=>p.id===id);
+const LABEL={booked:"Not arrived",arrived:"Waiting","in":"With doctor",seen:"Seen",missed:"Did not come"};
+// Keep the patient's tracking page in step with the board
+function sync(){ const all=load("sampleBookings",[]); let hit=0;
+  Q.forEach(q=>q.forEach((p,i)=>{ const b=p.code&&all.find(x=>x.code===p.code); if(b){ b.status=p.st;b.token=i+1;b.ahead=q.slice(0,i).filter(x=>["booked","arrived","in"].includes(x.st)).length;hit=1; } })); if(hit) save("sampleBookings",all); }
+function today(){
+  let n=null,si=-1; Q.forEach((q,i)=>q.forEach((p,k)=>{if(p.st==="in"){n={p,k};si=i}}));
+  if(si<0) si=Q.findIndex(q=>q.some(p=>p.st==="arrived")); if(si<0) si=Math.max(later,0);
+  const w=Q[si].findIndex(p=>p.st==="arrived"), next=w>=0?Q[si][w]:null;
+  return '<section class="now" aria-label="Now">'+(n?'<span class="tok">'+(n.k+1)+'</span><div><h2>'+esc(n.p.n)+'</h2><p>With '+DOC+' now'+(next?". Next is token "+(w+1)+", "+esc(next.n)+".":". Nobody else is waiting.")+'</p></div><button class="btn" data-a="'+(next?"call":"done")+'" data-i="'+(next?next.id:n.p.id)+'">'+(next?"Finish and call token "+(w+1):"Finish visit")+'</button>'
+    :'<div><h2>'+(next?"Token "+(w+1)+" is ready":"Nobody is waiting yet")+'</h2><p>'+(next?esc(next.n)+" has arrived.":"Mark patients as arrived when they reach the front desk.")+'</p></div>'+(next?'<button class="btn" data-a="call" data-i="'+next.id+'">Call token '+(w+1)+'</button>':''))+'</section>'
+  +(()=>{ const box=SIT.map((s,i)=>{const q=Q[i],c=x=>q.filter(p=>p.st===x).length,over=isToday&&s.to<=hour();
+    return '<details class="sitbox" data-s="'+i+'"'+(over?"":" open")+'><summary><b>'+esc(s.name)+'</b><span>'+esc(s.text)+'</span></summary><p class="count">'+q.length+" booked, "+c("arrived")+" waiting, "+c("seen")+' seen</p>'
+    +q.map((p,k)=>'<div class="pt '+p.st+'"><span class="t">'+(k+1)+'</span><span><span class="n">'+esc(p.n)+'</span><br><span class="i">'+p.seen+", "+p.type.toLowerCase()+'</span></span><span class="a"><span class="tag '+p.st+'">'+LABEL[p.st]+'</span>'
+      +(p.st==="booked"?'<button class="btn line" data-a="arr" data-i="'+p.id+'">Arrived</button><button class="btn quiet" data-a="miss" data-i="'+p.id+'">Did not come</button>':p.st==="arrived"?'<button class="btn line" data-a="call" data-i="'+p.id+'">Call in</button>':p.st==="missed"?'<button class="btn quiet" data-a="arr" data-i="'+p.id+'">Came late</button>':"")+'</span></div>').join("")+'</details>'}), old=SIT.map(s=>isToday&&s.to<=hour()), grid=(l,c)=>l.length?'<div class="sits '+c+'" style="--n:'+l.length+'">'+l.join("")+'</div>':"";
+    const open=box.filter((_,i)=>!old[i]); return grid(open,open.length===1?"wide":"")+grid(box.filter((_,i)=>old[i]),""); })();
+}
+function reqs(){
+  const slots=openDays.slice(0,3).flatMap(d=>SIT.map((s,i)=>({d,i,s}))).filter(x=>!(x.d===iso(ist())&&x.s.to<=hour()));
+  return '<h2>New WhatsApp requests</h2><p class="sub">Match the code with the patient\'s WhatsApp message, then send the reply. The website never asks about their illness.</p>'
+  +(R.length?'<ul class="list">'+R.map((r,k)=>{ r.opts=slots.filter(x=>!(x.d===r.date&&x.i===r.sit));
+    const o=r.alt!=null?r.opts[r.alt]:null;
+    r.reply=o?"Namaskar, that time is full. Can you come on "+day(o.d)+", "+o.s.text+"? Please reply YES with your code "+r.code+"."
+      :"Namaskar, your visit is confirmed. Code "+r.code+". "+day(r.date)+", "+SIT[r.sit].text+(r.type[0]==="V"?". We will send the video link before your time.":". Satyam Hospital, Jayadev Vihar. Please bring your reports and medicines.");
+    return '<li class="req"><div><h3>'+esc(r.name)+'</h3><p class="code">'+esc(r.code)+(r.web?", from your test booking":"")+'</p><p>'+day(r.date)+", "+esc(SIT[r.sit].text)+'</p><p>'+esc(r.seen)+", "+esc(r.type).toLowerCase()+'</p></div><div><p class="reply">'+esc(r.reply)+'</p><div class="row"><button class="btn" data-a="conf" data-i="'+k+'">'+(o?"Copy this offer":"Confirm and copy reply")+'</button><label>Other time <select data-alt="'+k+'"><option value="">Keep requested time</option>'+r.opts.map((x,j)=>'<option value="'+j+'"'+(j===r.alt?" selected":"")+'>'+day(x.d,{weekday:"short",day:"numeric",month:"short"})+", "+x.s.name.toLowerCase()+'</option>').join("")+'</select></label></div></div></li>'}).join("")+'</ul>'
+  :'<p class="empty">No requests are waiting. Make a test booking on the website and it will appear here.</p>');
+}
+function fol(){ return '<h2>Follow-ups due</h2><p class="sub">Only patients who agreed to reminders are listed. The message never names an illness.</p><ul class="list">'+F.map((f,k)=>'<li class="row" style="justify-content:space-between"><div><h3 style="font-size:19px">'+esc(f.n)+'</h3><p style="color:var(--soft)">'+(f.d<0?"Was due "+day(iso(dayAt(f.d)),{day:"numeric",month:"long"}):f.d===0?"Due today":"Due "+day(iso(dayAt(f.d)),{day:"numeric",month:"long"}))+'</p></div>'+(f.done?'<span class="tag">Reminder copied</span>':'<button class="btn line" data-a="rem" data-i="'+k+'">Copy reminder</button>')+'</li>').join("")+'</ul>'; }
+const hm=x=>String(Math.floor(x)).padStart(2,"0")+":"+String(Math.round(x%1*60)).padStart(2,"0");
+function set(){ return '<h2>Timings and leave</h2><p class="sub">Change something here, then go back to the website to see it there.</p><div class="set"><form class="panel" id="tf" novalidate><h3>Consultation timings</h3>'
+  +SIT.map((s,i)=>'<div class="tr"><span>'+esc(s.name)+'</span><input type="time" aria-label="'+esc(s.name)+' starts" id="f'+i+'" value="'+hm(s.from)+'"><input type="time" aria-label="'+esc(s.name)+' ends" id="t'+i+'" value="'+hm(s.to)+'"></div>').join("")+'<p class="err" id="te" role="alert"></p><button class="btn">Save timings</button></form>'
+  +'<div class="panel"><h3>Leave days</h3><form class="row" id="lf"><label for="ld">Date</label><input type="date" id="ld" min="'+iso(ist())+'" max="'+iso(dayAt(90))+'" required><button class="btn">Add leave</button></form><ul class="leave">'+(LEAVE.length?LEAVE.map(d=>'<li>'+day(d)+'<button class="btn quiet" data-a="unl" data-i="'+d+'">Remove</button></li>').join(""):'<li>No leave days added</li>')+'</ul></div></div>'; }
+function draw(){ const shutBox=[...document.querySelectorAll("details")].filter(d=>!d.open).map(d=>d.dataset.s), had=document.querySelector("details");
+  $("head").textContent=DOC+", "+(isToday?"today, ":"next working day, ")+day(DATE);
+  document.querySelectorAll("nav button").forEach(b=>{ const t={today:isToday?"Today":"Next day",req:"Requests",fol:"Follow-ups",set:"Timings and leave"}[b.dataset.v]; b.innerHTML=t+(b.dataset.v==="req"&&R.length?" <b>"+R.length+"</b>":""); b.dataset.v===view?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"); });
+  $("main").innerHTML={today,req:reqs,fol,set}[view]();
+  if(had) document.querySelectorAll("details").forEach(d=>d.open=!shutBox.includes(d.dataset.s)); sync(); }
+async function copy(t,m){ try{ await navigator.clipboard.writeText(t); toast(m+" Paste it in WhatsApp.") }catch(e){ toast(m+" Copy the text from the green box.") } }
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button"); if(b){view=b.dataset.v;draw()}};
+$("main").addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a,i=b.dataset.i,p=find(+i);
+  if(a==="arr") p.st="arrived"; if(a==="miss") p.st="missed"; if(a==="done") p.st="seen";
+  if(a==="call"){ const c=Q.flat().find(x=>x.st==="in"); if(c){c.st="seen";toast(c.n+" is marked as seen.")} p.st="in"; }
+  if(a==="conf"){ const r=R[+i]; if(r.alt!=null) copy(r.reply,"Offer copied."); else { R.splice(+i,1);
+      if(r.date===DATE) Q[r.sit].push({id:++pid,n:r.name,seen:r.seen,type:r.type,st:"booked",code:r.code});
+      if(r.web){ const all=load("sampleBookings",[]),w=all.find(x=>x.code===r.code); if(w){w.status="booked";save("sampleBookings",all)} } copy(r.reply,"Confirmed, and the reply is copied."); } }
+  if(a==="rem"){ F[+i].done=1; copy("Namaskar, your follow-up with "+DOC+" is due. To book, open the website or reply to this message.","Reminder copied."); }
+  if(a==="unl"){ LEAVE=LEAVE.filter(d=>d!==i); save("sampleLeave",LEAVE); }
+  draw(); });
+$("main").addEventListener("change",e=>{ const k=e.target.dataset.alt; if(k!=null){ R[+k].alt=e.target.value===""?null:+e.target.value; draw(); document.querySelector('[data-alt="'+k+'"]').focus(); } });
+$("main").addEventListener("submit",e=>{ e.preventDefault();
+  if(e.target.id==="lf"){ const d=$("ld").value; if(d&&!LEAVE.includes(d)){ LEAVE=[...LEAVE,d].sort(); save("sampleLeave",LEAVE); draw(); toast("Leave added. The website now shows it."); } }
+  else { const v=SIT.map((s,i)=>["f","t"].map(x=>{const [h,m]=($(x+i).value||"0:0").split(":");return +h+m/60}));
+    if(v.some(([a,b],i)=>!(a<b)||(i&&a<v[i-1][1]))){ $("te").textContent="Each sitting must end after it starts, and before the next one begins."; return; }
+    const f=x=>{const h=Math.floor(x),m=Math.round(x%1*60);return (h%12||12)+":"+String(m).padStart(2,"0")}, ap=x=>x<12?" am":" pm";
+    SIT=SIT.map((s,i)=>({...s,from:v[i][0],to:v[i][1],text:f(v[i][0])+(ap(v[i][0])===ap(v[i][1])?"":ap(v[i][0]))+" to "+f(v[i][1])+ap(v[i][1])})); save("sampleSittings",SIT); draw(); toast("Timings saved. The website now shows them."); } });
+draw();
+</script></body></html>

@@ -19,12 +19,15 @@ const v = {
   specialityLower: esc(d.speciality.toLowerCase()), tel: d.phone.replace(/\s/g, ""), mapQuery: encodeURIComponent(d.address),
   font: "data:font/woff2;base64," + b64("fonts/anek-latin.woff2"),
   robots: d.live ? "" : '<meta name="robots" content="noindex, nofollow">',
-  strip: d.live ? "" : `<div class="demo"><div class="wrap">Sample for ${esc(d.name)} to review. This is not her live website, and it is not connected to the clinic.</div></div>`,
+  strip: d.live ? "" : `<div class="demo"><div class="wrap">Sample for ${esc(d.name)} to review. This is not her live website, and it is not connected to the clinic.<a id="board" href="clinic/" hidden>See the clinic board</a></div></div>`,
   photo: pic ? `<img src="data:image/${pic.endsWith("png") ? "png" : pic.endsWith("webp") ? "webp" : "jpeg"};base64,${b64(pic)}" alt="${esc(d.name)}">` : d.live ? "" : '<div class="ph"><b>SJ</b>Your photo goes here</div>',
   conditions: d.conditions.map(c => `\n    <li><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[c.icon]}</svg><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`).join(""),
   education: d.education.map(row).join("\n      "),
   research: `<div><dt>Selected research</dt>${d.research.map(([a, b]) => `<dd>${esc(a)}. ${esc(b)}.</dd>`).join("")}</div>`,
   registrationText: d.registration ? esc(d.registration) : '<span class="todo">Number to be added by Dr. Jena</span>',
-  whatsappJson: JSON.stringify(d.live ? d.whatsapp : ""), sittingsJson: JSON.stringify(d.sittings), closedJson: JSON.stringify(d.closedDays) };
-const html = read("template.html", "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in v)) throw new Error("Missing: " + k); return v[k]; });
-writeFileSync("index.html", html); console.log("index.html built", d.live ? "(LIVE)" : "(sample)", pic ? "with photo" : "without photo");
+  whatsappJson: JSON.stringify(d.live ? d.whatsapp : ""), sittingsJson: JSON.stringify(d.sittings), closedJson: JSON.stringify(d.closedDays), sampleJson: JSON.stringify(!d.live) };
+const fill = f => read(f, "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in v)) throw new Error("Missing: " + k); return v[k]; });
+writeFileSync("index.html", fill("template.html"));
+// The clinic board is a sample with invented patients. It must never go live without a login and a secure database.
+if (!d.live) writeFileSync("clinic.html", fill("board.html"));
+console.log("built", d.live ? "(LIVE)" : "(sample)", pic ? "with photo" : "without photo");

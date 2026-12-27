@@ -29,5 +29,4 @@ const first=(location.hash.match(/^#k=(.+)/)||[])[1]||kept;
 if(first)open_(decodeURIComponent(first)).catch(()=>ask("This link is not complete. Open the full link again, or type the code."));else ask();
 $("f").onsubmit=e=>{e.preventDefault();open_($("c").value.trim().toLowerCase()).catch(()=>ask("That code did not work. Check it and try again."))};})();
 </script></body></html>`);
-writeFileSync(out + "/_headers", "/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Cache-Control: no-store\n");
 console.log("Private link ending: /#k=" + code);

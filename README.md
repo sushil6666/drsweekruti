@@ -7,7 +7,8 @@ A sample website prepared for Dr. Jena to review. It is **not her official websi
 |---|---|
 | `details.json` | All her details: timings, phone, address, conditions, education |
 | `template.html` | Page design |
-| `build.mjs` | Builds `index.html` from the two files above |
+| `board.html` | Clinic board design (sample, invented patients) |
+| `build.mjs` | Builds `index.html` and `clinic.html` from the files above |
 | `index.html` | The finished page, one file, works offline |
 | `images/` | Put her photo here as `dr-jena.jpg` |
 
@@ -27,7 +28,14 @@ A sample website prepared for Dr. Jena to review. It is **not her official websi
 ## Private demo
 Cloudflare publishes only the `private-demo` folder (see `wrangler.jsonc`). The page there is encrypted and opens only with a private link.
 
-To update it: `node make-private-demo.mjs index.html private-demo YOUR-CODE`, then commit and push. **Never commit the code or the link.**
+To update it, run both commands, then commit and push:
+
+`node make-private-demo.mjs index.html private-demo YOUR-CODE`
+
+`node make-private-demo.mjs clinic.html private-demo/clinic YOUR-CODE`
+
+The clinic board and appointment tracking are samples. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
+ **Never commit the code or the link.**
 
 ## Go live
 After she approves, fill in `registration` and `whatsapp` (such as `91XXXXXXXXXX`), set `live` to `true` and build. This removes the sample strip and lets search engines find the page. The build stops if either value is missing.
