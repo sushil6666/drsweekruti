@@ -102,12 +102,12 @@ legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
 #tform{margin-top:24px}
 .card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px 26px}
 .card .token{font-size:24px;font-weight:680;color:var(--teal);margin-top:6px;line-height:1.3}
-.line{margin:16px 0 6px}
-.line li{position:relative;padding:0 0 16px 30px;color:#5f7476}
-.line li::before{content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid #86a0a2;background:#fff;z-index:1}
-.line li:not(:last-child)::after{content:"";position:absolute;left:10px;top:12px;bottom:-8px;width:2px;background:var(--rule)}
-.line .ok{color:var(--ink)}.line .ok::before{background:var(--teal);border-color:var(--teal)}
-.line [aria-current]{font-weight:650}
+.trail{margin:16px 0 6px}
+.trail li{position:relative;padding:0 0 16px 30px;color:#5f7476}
+.trail li::before{content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid #86a0a2;background:#fff;z-index:1}
+.trail li:not(:last-child)::after{content:"";position:absolute;left:10px;top:12px;bottom:-8px;width:2px;background:var(--rule)}
+.trail .ok{color:var(--ink)}.trail .ok::before{background:var(--teal);border-color:var(--teal)}
+.trail [aria-current]{font-weight:650}
 .about{border-top:1px solid var(--rule)}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
 .facts{margin-top:26px}
@@ -342,7 +342,7 @@ $("tform").addEventListener("submit",e=>{ e.preventDefault();
   else { const s=SITTINGS[b.sit]; add("h3",fmt(new Date(b.date+"T00:00:00Z"),{weekday:"long",day:"numeric",month:"long"})+", "+s.text);
     if(b.status==="missed") add("p","The clinic marked this visit as missed. Call the clinic to book again.");
     else { if(b.token && b.status!=="seen") add("p","Token "+b.token+(b.status==="in"?". Please go in.":b.ahead?". "+b.ahead+(b.ahead===1?" patient":" patients")+" ahead of you.":". You are next."),"token");
-      const ol=document.createElement("ol"); ol.className="line"; STEPS.forEach((t,i)=>{ const li=document.createElement("li"); li.textContent=t; if(i<=AT[b.status]) li.className="ok"; if(i===AT[b.status]) li.setAttribute("aria-current","step"); ol.append(li); }); box.append(ol);
+      const ol=document.createElement("ol"); ol.className="trail"; STEPS.forEach((t,i)=>{ const li=document.createElement("li"); li.textContent=t; if(i<=AT[b.status]) li.className="ok"; if(i===AT[b.status]) li.setAttribute("aria-current","step"); ol.append(li); }); box.append(ol);
       if(b.status==="requested") add("p","Waiting for the clinic to reply on WhatsApp."); } }
   $("result").replaceChildren(box); });
 if(SAMPLE && location.protocol!=="file:" && $("board")) $("board").hidden=false;
