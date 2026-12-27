@@ -34,7 +34,7 @@ export const PREP = [
 
 export const ODIA = {
   "Dr. Sweekruti Jena": "ଡା. ସ୍ୱୀକୃତି ଜେନା",
-  "Services": "ଚିକିତ୍ସା ସେବା", "How it works": "ବୁକିଂ ପ୍ରଣାଳୀ", "About": "ଡାକ୍ତରଙ୍କ ବିଷୟରେ", "Location": "ଠିକଣା",
+  "Services": "ଚିକିତ୍ସା ସେବା", "How it works": "କିପରି ସାକ୍ଷାତ କରିବେ", "About": "ଡାକ୍ତରଙ୍କ ବିଷୟରେ", "Location": "ଠିକଣା",
   "Book a visit": "ବୁକ୍ କରନ୍ତୁ", "H2 Book a visit": "ଡାକ୍ତରଙ୍କ ସାକ୍ଷାତ ସମୟ ବୁକ୍ କରନ୍ତୁ", "Call": "ଫୋନ୍ କରନ୍ତୁ", "Call the clinic": "କ୍ଲିନିକକୁ ଫୋନ୍ କରନ୍ତୁ",
   "Care for diabetes, thyroid and hormone conditions": "ମଧୁମେହ, ଥାଇରଏଡ୍ ଓ ହରମୋନ୍ ସମସ୍ୟାର ଚିକିତ୍ସା",
   ", endocrinologist and diabetologist in Bhubaneswar": ", ହରମୋନ୍ ଓ ମଧୁମେହ ରୋଗ ବିଶେଷଜ୍ଞ, ଭୁବନେଶ୍ୱର",
@@ -66,7 +66,7 @@ export const ODIA = {
   "Hormone care for transgender people and for people with gender dysphoria.": "ଟ୍ରାନ୍ସଜେଣ୍ଡର ବ୍ୟକ୍ତି ଏବଂ ଜେଣ୍ଡର ଡିସଫୋରିଆ ଥିବା ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ହରମୋନ୍ ଚିକିତ୍ସା।",
   "Not sure if this is the right doctor?": "ଏହି ଡାକ୍ତର ଆପଣଙ୍କ ପାଇଁ ଠିକ୍ କି ନୁହେଁ, ଜାଣିନାହାନ୍ତି?",
   "Tell the clinic what is troubling you and they will guide you.": "ଆପଣଙ୍କ ସମସ୍ୟା କ୍ଲିନିକକୁ କୁହନ୍ତୁ, ସେମାନେ ଆପଣଙ୍କୁ ବାଟ ଦେଖାଇବେ।",
-  "How an appointment works": "ଡାକ୍ତରଙ୍କ ସାକ୍ଷାତ ସମୟ କିପରି ମିଳିବ",
+  "How an appointment works": "କିପରି ସାକ୍ଷାତ କରିବେ",
   "Send a request": "ଅନୁରୋଧ ପଠାନ୍ତୁ", "Get a confirmation": "ନିଶ୍ଚିତ ଖବର ପାଆନ୍ତୁ", "Visit the doctor": "ଡାକ୍ତରଙ୍କୁ ଦେଖାନ୍ତୁ",
   "Pick a time slot, then confirm your WhatsApp number with a 4-digit code.": "ସମୟ ବାଛନ୍ତୁ, ତାପରେ 4 ଅଙ୍କର କୋଡ୍ ଦେଇ ଆପଣଙ୍କ WhatsApp ନମ୍ବର ନିଶ୍ଚିତ କରନ୍ତୁ।",
   "Pay online and your slot is confirmed at once. Or pay at the clinic, and the front desk accepts your request.": "ଅନଲାଇନ୍‌ରେ ଫି ଦେଲେ ସମୟ ସଙ୍ଗେ ସଙ୍ଗେ ନିଶ୍ଚିତ ହେବ। କିମ୍ବା କ୍ଲିନିକରେ ଫି ଦିଅନ୍ତୁ, ସେମାନେ ଆପଣଙ୍କ ଅନୁରୋଧ ଗ୍ରହଣ କରିବେ।",
