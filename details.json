@@ -40,62 +40,146 @@
     {
       "icon": "thyroid",
       "title": "Thyroid disorders",
-      "text": "An underactive or overactive thyroid can affect your energy, mood, heart rate, weight and pregnancy."
+      "text": "An underactive or overactive thyroid can affect your energy, mood, heart rate, weight and pregnancy.",
+      "photo": {
+        "pexels": 7088491,
+        "by": "MART PRODUCTION",
+        "alt": "Ultrasound machine in a clinic",
+        "position": "0% 50%",
+        "zoom": 1.5
+      }
     },
     {
       "icon": "scale",
       "title": "Obesity",
-      "text": "Care for weight gain and its hormonal causes, and for related risks such as diabetes and high blood pressure."
+      "text": "Care for weight gain and its hormonal causes, and for related risks such as diabetes and high blood pressure.",
+      "photo": {
+        "pexels": 6975469,
+        "by": "SHVETS production",
+        "alt": "Weighing scale with a measuring tape",
+        "position": "50% 50%",
+        "zoom": 1
+      }
     },
     {
       "icon": "drop",
       "title": "Diabetes",
-      "text": "Type 1 diabetes, type 2 diabetes, and diabetes in pregnancy, to protect both mother and baby."
+      "text": "Type 1 diabetes, type 2 diabetes, and diabetes in pregnancy, to protect both mother and baby.",
+      "photo": {
+        "pexels": 6823407,
+        "by": "Artem Podrez",
+        "alt": "Hands holding a blood glucose meter",
+        "position": "50% 40%",
+        "zoom": 1
+      }
     },
     {
       "icon": "cycle",
       "title": "PCOS and hirsutism",
-      "text": "Irregular periods, acne and excess hair growth linked to hormones."
+      "text": "Irregular periods, acne and excess hair growth linked to hormones.",
+      "photo": {
+        "pexels": 9810172,
+        "by": "Towfiqu Barbhuiya",
+        "alt": "Calendar with marked dates",
+        "position": "50% 60%",
+        "zoom": 1
+      }
     },
     {
       "icon": "puberty",
       "title": "Puberty disorders",
-      "text": "Puberty that starts too early or too late, and its effect on a child's growth."
+      "text": "Puberty that starts too early or too late, and its effect on a child's growth.",
+      "photo": {
+        "pexels": 1909014,
+        "by": "Lisa Fotios",
+        "alt": "Shoes of three sizes in a row",
+        "position": "50% 85%",
+        "zoom": 1
+      }
     },
     {
       "icon": "growth",
       "title": "Short stature",
-      "text": "When a child is much shorter than others of the same age, and needs a growth check."
+      "text": "When a child is much shorter than others of the same age, and needs a growth check.",
+      "photo": {
+        "pexels": 3143082,
+        "by": "Marta Longas",
+        "alt": "Measuring tape",
+        "position": "50% 80%",
+        "zoom": 1
+      }
     },
     {
       "icon": "pituitary",
       "title": "Pituitary tumours",
-      "text": "Growths in the small gland at the base of the brain, which can change hormone levels."
+      "text": "Growths in the small gland at the base of the brain, which can change hormone levels.",
+      "photo": {
+        "pexels": 7089331,
+        "by": "MART PRODUCTION",
+        "alt": "MRI scan of the head from the side",
+        "position": "50% 35%",
+        "zoom": 1
+      }
     },
     {
       "icon": "bone",
       "title": "Calcium and bone disorders",
-      "text": "Weak or painful bones caused by low or high calcium, phosphorus or vitamin D."
+      "text": "Weak or painful bones caused by low or high calcium, phosphorus or vitamin D.",
+      "photo": {
+        "pexels": 5723885,
+        "by": "cottonbro studio",
+        "alt": "X-ray of two hands",
+        "position": "50% 45%",
+        "zoom": 1
+      }
     },
     {
       "icon": "osteo",
       "title": "Osteoporosis",
-      "text": "Thinning bones that break more easily, including bone health in pregnancy and breastfeeding."
+      "text": "Thinning bones that break more easily, including bone health in pregnancy and breastfeeding.",
+      "photo": {
+        "pexels": 7723513,
+        "by": "Tara Winstead",
+        "alt": "X-rays of arm and leg bones",
+        "position": "50% 70%",
+        "zoom": 1
+      }
     },
     {
       "icon": "adrenal",
       "title": "Adrenal disorders",
-      "text": "Too much or too little of adrenal hormones such as cortisol and aldosterone."
+      "text": "Too much or too little of adrenal hormones such as cortisol and aldosterone.",
+      "photo": {
+        "pexels": 6622518,
+        "by": "Pexels contributor",
+        "alt": "Blood sample tubes in a laboratory",
+        "position": "50% 50%",
+        "zoom": 1
+      }
     },
     {
       "icon": "pressure",
       "title": "Resistant hypertension",
-      "text": "Blood pressure that stays high even with three or more medicines, and the hormonal causes behind it."
+      "text": "Blood pressure that stays high even with three or more medicines, and the hormonal causes behind it.",
+      "photo": {
+        "pexels": 8670204,
+        "by": "Mikhail Nilov",
+        "alt": "Blood pressure monitor with its cuff",
+        "position": "50% 50%",
+        "zoom": 1
+      }
     },
     {
       "icon": "gender",
       "title": "Transgender endocrinology",
-      "text": "Hormone care for transgender people and for people with gender dysphoria."
+      "text": "Hormone care for transgender people and for people with gender dysphoria.",
+      "photo": {
+        "pexels": 10811537,
+        "by": "Pexels contributor",
+        "alt": "Heart in transgender flag colours on denim",
+        "position": "50% 88%",
+        "zoom": 1
+      }
     }
   ],
   "education": [

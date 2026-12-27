@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{robots}}
+<link rel="icon" href="{{icon}}">
 <title>{{name}}, Endocrinologist in Bhubaneswar</title>
 <meta name="description" content="Consultation timings, address and appointment requests for {{name}}, endocrinologist and diabetologist in Bhubaneswar.">
 <style>
@@ -29,7 +30,8 @@ button,input,select{font:inherit;color:inherit}
 .btn.line:hover{background:var(--tint)}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule)}
 header .wrap{display:flex;align-items:center;gap:28px;min-height:70px}
-header strong{margin-right:auto;font-size:21px;font-weight:680;color:var(--teal);line-height:1.2}
+.logo{width:42px;height:42px;flex:none}.logo circle{fill:var(--teal)}.logo .rod,.logo .snake{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round}.logo .eye{fill:#fff}
+header strong{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:21px;font-weight:680;color:var(--teal);line-height:1.2}
 header nav{display:flex;gap:26px}
 header nav a{text-decoration:none}
 header nav a:hover{color:var(--teal);text-decoration:underline}
@@ -62,7 +64,9 @@ section{padding:84px 0}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .cards li{border:1px solid var(--rule);border-radius:12px;padding:24px 22px}
 .cards li{overflow:hidden}
-.pic{display:block;width:calc(100% + 44px);height:128px;margin:-24px -22px 18px;padding:14px 0;background:var(--tint)}
+.shot{position:relative;height:158px;margin:-24px -22px 18px;background:var(--tint);overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z));transform-origin:var(--o)}
+.pic{display:block;width:100%;height:100%;padding:18px 0}
 .pic *{transform-box:fill-box;transform-origin:center}
 .f0{fill:#fff}.f1{fill:var(--teal)}.f3{fill:#a9d2d1}.f4{fill:var(--sun)}
 .l1,.l2,.l3,.l4{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4;stroke:var(--teal)}.l2{stroke:#8fbcbb;stroke-width:3}.l3{stroke:#8fbcbb;stroke-width:2;stroke-dasharray:4 5}.l4{stroke:#d99a12;stroke-width:3}
@@ -177,14 +181,14 @@ footer dd{overflow-wrap:anywhere}
  footer{padding-bottom:104px}
  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px;z-index:6}
 }
-@media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px}.pic{width:calc(100% + 36px);margin:-18px -18px 14px}}
+@media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px}.shot{height:178px;margin:-18px -18px 14px}.logo{width:34px;height:34px}header strong{font-size:17px;gap:8px;white-space:nowrap}header .wrap{gap:10px;padding:0 16px}header .btn{white-space:nowrap;padding:9px 13px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic *{animation:none!important}.pause{display:none}}
 </style>
 </head>
 <body>
 {{strip}}
 <header><div class="wrap">
-  <strong>{{name}}</strong>
+  <strong>{{logo}}{{name}}</strong>
   <nav aria-label="Main"><a href="#conditions">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#visit">Location</a></nav>
   <a class="btn" href="#book">Book a visit</a>
 </div></header>
@@ -203,7 +207,7 @@ footer dd{overflow-wrap:anywhere}
 </div></div>
 
 <section id="conditions"><div class="wrap">
-  <div class="condhead"><h2>Services</h2><button class="pause" id="pause" type="button">Pause the pictures</button></div>
+  <div class="condhead"><h2>Services</h2><button class="pause" id="pause" type="button" hidden>Pause the pictures</button></div>
   <ul class="cards">{{conditions}}
   </ul>
   <div class="ask"><p><b>Not sure if this is the right doctor?</b> Tell the clinic what is troubling you and they will guide you.</p><a class="btn" href="tel:{{tel}}">Call {{phone}}</a></div>
@@ -421,6 +425,9 @@ $("tform").addEventListener("submit",e=>{ e.preventDefault();
   $("result").replaceChildren(box); });
 if(SAMPLE && location.protocol!=="file:" && $("board")) $("board").hidden=false;
 const cond=$("conditions"); let stopped=false;
+// The pause button is needed only when a drawing is showing in place of a photo
+const drawings=()=>{ $("pause").hidden=![...cond.querySelectorAll(".shot")].some(x=>!x.querySelector("img")); };
+cond.addEventListener("error",()=>setTimeout(drawings),true); drawings();
 $("pause").onclick=()=>{ stopped=!stopped; cond.classList.toggle("still",stopped); $("pause").textContent=stopped?"Play the pictures":"Pause the pictures"; };
 // Rest the pictures while they are off screen, to save battery
 if("IntersectionObserver" in window) new IntersectionObserver(e=>cond.classList.toggle("still",stopped||!e[0].isIntersecting)).observe(cond);

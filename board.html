@@ -2,6 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="{{icon}}">
 <title>Clinic board for {{name}} (sample)</title>
 <style>
 @font-face{font-family:"Anek Latin";src:url({{font}}) format("woff2");font-weight:100 800;font-display:swap}
@@ -15,6 +16,7 @@ button,input,select{font:inherit;color:inherit}
 .demo{background:var(--sun);font-size:15px;padding:7px 0}.demo a{color:inherit;font-weight:650;margin-left:8px}
 header{background:var(--deep);color:#fff;padding:22px 0 0}
 header h1{font-size:28px;line-height:1.2;font-weight:680;letter-spacing:-.01em}
+header h1{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px}.logo circle{fill:#fff}.logo .rod,.logo .snake{fill:none;stroke:var(--teal);stroke-width:2.8;stroke-linecap:round}.logo .eye{fill:var(--teal)!important}
 header p{color:#c4dcdc}
 nav{display:flex;gap:4px;margin-top:18px}
 nav button{border:0;background:none;color:#dbeaea;padding:12px 18px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:600}
@@ -66,7 +68,7 @@ select,input[type=date],input[type=time]{height:42px;border:1.5px solid #86a0a2;
 </style></head>
 <body>
 <div class="demo"><div class="wrap">Sample board. Every patient, fee and payment here is invented, and nothing is saved.<a href="../">Back to the website</a></div></div>
-<header><div class="wrap"><h1>Clinic board</h1><p id="head"></p>
+<header><div class="wrap"><h1>{{logo}}Clinic board</h1><p id="head"></p>
 <nav aria-label="Board"><button data-v="today">Today</button><button data-v="req">Requests</button><button data-v="fol">Follow-ups</button><button data-v="set">Timings and leave</button></nav></div></header>
 <main class="wrap" id="main"></main><div id="toast" role="status" hidden></div>
 <script>
