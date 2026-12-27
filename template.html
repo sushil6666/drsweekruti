@@ -123,11 +123,14 @@ legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
 .fields input,.fields select{width:100%;height:50px;border:1.5px solid #86a0a2;border-radius:8px;background:#fff;padding:0 12px}
 #telset{grid-column:1/-1}.telrow{display:flex;gap:10px;align-items:center;max-width:460px}.telrow input{flex:1;min-width:0}.telrow .btn{height:50px;padding:0 22px}
 #okmark{color:var(--teal);font-weight:680;white-space:nowrap}#okmark::before{content:"";display:inline-block;width:14px;height:7px;border:solid var(--teal);border-width:0 0 3px 3px;transform:rotate(-45deg);margin:0 9px 5px 2px}
-#telset .err{margin-top:6px;min-height:0}#otpbox .paid{background:var(--tint);max-width:460px;margin:12px 0 0}#otpbox .otpin{display:flex;gap:10px;margin-top:6px}#otpbox .otpin input{flex:1;min-width:0;margin:0}#otpbox .otpin .btn{margin:0}
+.fields .err{margin-top:6px;min-height:0}#otpbox .paid{background:var(--tint);max-width:460px;margin:12px 0 0}#otpbox .otpin{display:flex;gap:10px;margin-top:6px}#otpbox .otpin input{flex:1;min-width:0;margin:0}#otpbox .otpin .btn{margin:0}
 .err{color:#a3172b;font-weight:600;min-height:1.6em;margin-top:10px}
 .preview{background:var(--tint);border-radius:14px;padding:26px}
 .msg{background:#fff;border-radius:12px 12px 2px 12px;padding:15px 17px;margin:16px 0;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
 .preview .btn{width:100%}
+#panel{position:sticky;top:92px}#panel.sent{position:static}
+#sum{margin:12px 0 18px}#sum div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid #c3dbdb}#sum dt{color:var(--soft)}#sum dd{font-weight:600;overflow-wrap:anywhere}#sum .no{color:#8a4b00;font-weight:500}
+#msgwrap{margin-top:24px}#msgwrap .msg{margin-bottom:0}
 .preview .note{font-size:16px;color:var(--soft);margin-top:12px}
 .done b{font-size:21px;display:block;line-height:1.3;margin-bottom:4px}
 .done{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--sun)}
@@ -181,7 +184,7 @@ footer dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px}
 footer dt{color:#a9caca}
 footer dd{overflow-wrap:anywhere}
 .fine{border-top:1px solid #2c5a5d;margin-top:52px;padding-top:22px;color:#c4dcdc;font-size:16px}
-.bar{display:none}
+.bar{display:none}.bar.off{visibility:hidden}
 
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}header nav{display:none}.times{grid-template-columns:1fr;gap:18px}}
 @media (max-width:760px){
@@ -197,7 +200,7 @@ footer dd{overflow-wrap:anywhere}
  section{padding:58px 0}
  .steps,.book,.two,.fields,.vids{grid-template-columns:minmax(0,1fr)}
  header .wrap>.btn{display:none}.steps{gap:26px}.book,.two{gap:36px}
- .preview{padding:20px}
+ .preview{padding:20px}#panel{position:static}
  footer{padding-bottom:104px}
  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px;z-index:6}
 }
@@ -254,21 +257,20 @@ footer dd{overflow-wrap:anywhere}
         <label><input type="radio" name="type" value="Clinic visit" checked><span>Clinic visit</span></label>
         <label><input type="radio" name="type" value="Video consultation"><span>Video consultation</span></label></div></fieldset>
       <div class="fields">
-        <div><label class="lab" for="name">Patient's name</label><input id="name" autocomplete="name" required aria-describedby="err"></div>
+        <div><label class="lab" for="name">Patient's name</label><input id="name" autocomplete="name" required aria-describedby="err"><p class="err" id="err" role="alert"></p></div>
         <div><label class="lab" for="seen">Seen Dr. Jena before?</label><select id="seen"><option value="First visit">No, first visit</option><option value="Follow-up visit">Yes, follow-up visit</option></select></div>
         <div id="telset"><label class="lab" for="tel">WhatsApp number</label><div class="telrow"><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10 digits" aria-describedby="telerr"><button class="btn" type="button" id="verify">Verify</button><span id="okmark" hidden></span></div><p class="err" id="telerr" role="alert"></p><div id="otpbox"></div></div>
       </div>
       <fieldset id="payset" style="margin-top:26px"><legend>Consultation fee, ₹{{fee}}</legend><div class="opts">
         <label><input type="radio" name="pay" value="clinic" checked><span>Pay at the clinic</span></label>
         <label><input type="radio" name="pay" value="online"><span>Pay online now</span></label></div></fieldset>
-      <p class="err" id="err" role="alert"></p>
     </div>
-    <div class="preview">
-      <h3>{{msgTitle}}</h3>
-      <div class="msg" id="msg" lang="en"></div>
+    <div class="preview" id="panel">
+      <div id="sumwrap"><h3>Your booking</h3><dl id="sum"></dl></div>
       <div id="paybox" lang="en"></div>
-      <button class="btn" type="submit" id="go">Send on WhatsApp</button>
-      <div id="done" role="status"></div>
+      <button class="btn" type="submit" id="go">Book this slot</button>
+      <div id="done" role="status" lang="en"></div>
+      <div id="msgwrap" hidden><h3>{{msgTitle}}</h3><div class="msg" id="msg" lang="en"></div></div>
       <p class="note">{{bookNote}}</p>
     </div>
   </form>
@@ -400,7 +402,20 @@ function drawForm(){
 const payWay = () => SAMPLE ? document.querySelector("[name=pay]:checked").value : "";
 const telNow = () => { const t=$("tel").value.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""); return /^[6-9]\d{9}$/.test(t) ? t : ""; };
 const when = () => fmt(dayAt(pick.day),{weekday:"long",day:"numeric",month:"long"})+", "+(SAMPLE?clock(pick.slot):SITTINGS[pick.sit].name.toLowerCase()+" ("+SITTINGS[pick.sit].text+")");
+// "Your booking": what has been chosen so far. The WhatsApp message shows only after booking
+function drawSum(){
+  const tel=telNow(), row=(k,v,no)=>{ const d=document.createElement("div"), a=document.createElement("dt"), b=document.createElement("dd"); a.textContent=T(k); b.textContent=v; if(no) b.className="no"; d.append(a,b); return d; }, who=$("name").value.trim();
+  const time=clock(pick.slot), d=dayAt(pick.day);
+  $("sum").replaceChildren(
+    row("When", odia ? dayName(d)+", "+dayMonth(d)+", "+T(SITTINGS[pick.sit].name)+" "+time.replace(/ .*/,"") : dayName(d)+", "+dayMonth(d,"long")+", "+time.replace(" ","\u00a0")),
+    row("Visit", T(document.querySelector("[name=type]:checked").value)),
+    row("Patient", who||T("Enter the name"), !who),
+    row("WhatsApp", okTel ? okTel+", "+T("Verified").toLowerCase() : T(tel?"Press Verify":"Enter the number"), !okTel),
+    row("Fee", FEE+", "+T(payWay()==="online"?"pay online":"pay at the clinic")));
+}
 function drawMsg(){
+  if(SAMPLE) drawSum();
+  $("sumwrap").hidden=!SAMPLE||sent; $("msgwrap").hidden=SAMPLE&&!sent; $("panel").classList.toggle("sent",SAMPLE&&sent);
   const type=document.querySelector("[name=type]:checked").value, who=$("name").value.trim()||"(name)", online=payWay()==="online";
   const lines="Booking code: "+code+"\nPatient: "+who+"\n"+$("seen").value+", "+type.toLowerCase()+"\n"+when();
   $("msg").textContent = !SAMPLE ? "Namaskar, I would like to request an appointment with {{name}}.\n\n"+lines+"\n\nPlease reply with this code to confirm."
@@ -439,7 +454,7 @@ function finish(){
   h.textContent = online ? "Booking confirmed: "+code : "Request sent: "+code;
   p.textContent = online ? when()+". Number and payment confirmed (sample)." : when()+". Your number is confirmed. The clinic will accept the time, and you pay at the desk.";
   d.append(h,p,button("Save it to WhatsApp","btn",()=>window.open("https://wa.me/?text="+encodeURIComponent($("msg").textContent),"_blank","noopener")));
-  $("done").replaceChildren(d); d.focus();
+  $("done").replaceChildren(d); d.focus({preventScroll:true}); $("panel").scrollIntoView({block:"start"});
 }
 $("form").addEventListener("input",e=>{
   $("done").replaceChildren();
@@ -500,13 +515,16 @@ document.querySelectorAll(".vid").forEach(v=>{ const cover=[...v.childNodes]; v.
 const EN=new WeakMap();
 function setLang(on){
   odia=on; document.documentElement.lang=on?"or":"en"; document.body.classList.toggle("odia",on);
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#msg,#paybox,#otpbox,#okmark,#done,#result,.facts")?2:1});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#sum,#msg,#paybox,#otpbox,#okmark,#done,#result,.facts")?2:1});
   for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+)$/), call=k.match(/^Call (\+.+)$/), o=n.parentElement.tagName==="H2"&&ODIA["H2 "+k]||ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]:call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
     if(!o) continue; EN.set(n,en); n.nodeValue=on?en.replace(k,o):en; }
   $("lang").textContent=on?"English":"ଓଡ଼ିଆ"; $("lang").lang=on?"en":"or"; $("err").textContent="";
   $("pause").textContent=T(stopped?"Play the pictures":"Pause the pictures"); drawDay(); drawForm(); drawPrep(); telState();
 }
 $("lang").onclick=()=>setLang(!odia);
+// The fixed phone buttons step aside while the booking form is on screen
+if("IntersectionObserver" in window) new IntersectionObserver(e=>document.querySelector(".bar").classList.toggle("off",e[0].isIntersecting),{rootMargin:"-35% 0px -20% 0px"}).observe($("form"));
+if(!SAMPLE) $("panel").prepend($("msgwrap"));
 drawPrep(); drawDay(); drawForm(); setInterval(drawDay,60000);
 </script>
 </body></html>
