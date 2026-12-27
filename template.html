@@ -280,8 +280,9 @@ $("form").addEventListener("input",e=>{
   drawMsg(); });
 $("form").addEventListener("submit",e=>{ e.preventDefault();
   if(!$("name").value.trim()){ $("err").textContent="Enter the patient's name so the clinic knows who is coming."; $("name").focus(); return; }
-  if(WHATSAPP){ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent($("msg").textContent),"_blank","noopener"); return; }
-  const d=document.createElement("p"); d.className="done"; d.textContent="Sample only, nothing was sent. On the live site, WhatsApp opens with this message ready to send to the clinic."; $("done").replaceChildren(d); });
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent($("msg").textContent),"_blank","noopener");
+  if(WHATSAPP) return;
+  const d=document.createElement("p"); d.className="done"; d.textContent="Sample: WhatsApp opens with this message, and you can send it to yourself to try it. On the real site it goes straight to the clinic."; $("done").replaceChildren(d); });
 drawDay(); drawForm(); setInterval(drawDay,60000);
 </script>
 </body></html>

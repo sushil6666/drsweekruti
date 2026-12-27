@@ -19,7 +19,7 @@ const v = {
   specialityLower: esc(d.speciality.toLowerCase()), tel: d.phone.replace(/\s/g, ""), mapQuery: encodeURIComponent(d.address),
   font: "data:font/woff2;base64," + b64("fonts/anek-latin.woff2"),
   robots: d.live ? "" : '<meta name="robots" content="noindex, nofollow">',
-  strip: d.live ? "" : `<div class="demo"><div class="wrap">Sample for ${esc(d.name)} to review. This is not her live website, and no appointments are sent.</div></div>`,
+  strip: d.live ? "" : `<div class="demo"><div class="wrap">Sample for ${esc(d.name)} to review. This is not her live website, and it is not connected to the clinic.</div></div>`,
   photo: pic ? `<img src="data:image/${pic.endsWith("png") ? "png" : pic.endsWith("webp") ? "webp" : "jpeg"};base64,${b64(pic)}" alt="${esc(d.name)}">` : d.live ? "" : '<div class="ph"><b>SJ</b>Your photo goes here</div>',
   conditions: d.conditions.map(c => `\n    <li><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[c.icon]}</svg><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`).join(""),
   education: d.education.map(row).join("\n      "),
