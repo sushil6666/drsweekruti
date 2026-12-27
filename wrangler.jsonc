@@ -1,6 +1,6 @@
 {
   // Cloudflare publishes only the locked copy in private-demo, never the open index.html
-  "name": "clinic-sample",
+  "name": "drsweekruti",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./private-demo" },
   "workers_dev": true,
