@@ -75,7 +75,7 @@ export const ODIA = {
   "Come to Satyam Hospital, or join by video, with your reports and medicines.": "ରିପୋର୍ଟ ଓ ଔଷଧ ସହ ସତ୍ୟମ୍ ହସ୍ପିଟାଲ ଆସନ୍ତୁ, କିମ୍ବା ଭିଡିଓରେ ଯୋଗ ଦିଅନ୍ତୁ।",
   "Day": "ଦିନ", "Time of day": "ସମୟ", "Time slot": "ସମୟ ବାଛନ୍ତୁ", "Type of visit": "କିପରି ଦେଖାଇବେ",
   "Clinic visit": "କ୍ଲିନିକରେ", "Video consultation": "ଭିଡିଓରେ", "Patient's name": "ରୋଗୀଙ୍କ ନାମ",
-  "Seen Dr. Jena before?": "ଆଗରୁ ଡା. ଜେନାଙ୍କୁ ଦେଖାଇଛନ୍ତି କି?", "No, first visit": "ନା, ପ୍ରଥମ ଥର", "Yes, follow-up visit": "ହଁ, ପୁଣି ଦେଖାଇବି",
+  "Seen Dr. Jena before?": "ଆଗରୁ ଡା. ଜେନାଙ୍କୁ ଦେଖାଇଛନ୍ତି କି?", "No, first visit": "ନା, ପ୍ରଥମ ଥର", "Yes, follow-up visit": "ହଁ, ଦେଖାଇଛି",
   "WhatsApp number": "WhatsApp ନମ୍ବର", "Pay at the clinic": "କ୍ଲିନିକରେ ଫି ଦେବି", "Pay online now": "ଏବେ ଅନଲାଇନ୍‌ରେ ଦେବି",
   "Get code on WhatsApp": "WhatsApp ରେ କୋଡ୍ ପାଆନ୍ତୁ", "Send on WhatsApp": "WhatsApp ରେ ପଠାନ୍ତୁ", "Continue to payment": "ଫି ଦେବାକୁ ଆଗକୁ ବଢ଼ନ୍ତୁ", "Book this slot": "ଏହି ସମୟ ବୁକ୍ କରନ୍ତୁ",
   "Enter the patient's name so the clinic knows who is coming.": "ରୋଗୀଙ୍କ ନାମ ଲେଖନ୍ତୁ।",
