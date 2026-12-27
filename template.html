@@ -56,7 +56,7 @@ header .btn{padding:10px 18px}header strong,header .btn{white-space:nowrap}
 .times #status{font-size:24px;line-height:1.25;font-weight:680}
 .times p+p{color:var(--soft);margin-top:4px}
 .times .leave{color:#8a4b00;font-weight:600;margin:0}
-#day{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#day{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .sit{border:1.5px solid var(--rule);border-radius:8px;background:#fff;text-align:left;padding:12px 16px;cursor:pointer;line-height:1.35}
 .sit b{display:block;font-weight:650}
 .sit:hover{border-color:var(--teal);background:var(--pale)}
@@ -255,7 +255,7 @@ footer dd{overflow-wrap:anywhere}
         <div><label class="lab" for="seen">Seen Dr. Jena before?</label><select id="seen"><option value="First visit">No, first visit</option><option value="Follow-up visit">Yes, follow-up visit</option></select></div>
         <div id="telset"><label class="lab" for="tel">WhatsApp number</label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10 digits" aria-describedby="err"></div>
       </div>
-      <fieldset id="payset" style="margin-top:26px"><legend>Consultation fee, ₹{{fee}} (sample amount)</legend><div class="opts">
+      <fieldset id="payset" style="margin-top:26px"><legend>Consultation fee, ₹{{fee}}</legend><div class="opts">
         <label><input type="radio" name="pay" value="clinic" checked><span>Pay at the clinic</span></label>
         <label><input type="radio" name="pay" value="online"><span>Pay online now</span></label></div></fieldset>
       <p class="err" id="err" role="alert"></p>
@@ -333,7 +333,7 @@ const save = (k,v) => { try { if(SAMPLE) sessionStorage.setItem(k,JSON.stringify
 const SITTINGS = load("sampleSittings", {{sittingsJson}}), LEAVE = load("sampleLeave", []);
 const iso = d => d.toISOString().slice(0,10);
 // Time slots. In the sample, the first few slots of each sitting are shown as already booked
-const STEP = {{slotMinutes}}/60, FEE = "₹{{fee}}", HELD = [[4,5,7],[3,1,3]];
+const STEP = {{slotMinutes}}/60, FEE = "₹{{fee}}", HELD = SITTINGS.length===1 ? [[5],[3]] : [[4,5,7],[3,1,3]];
 const clock = x => { const h=Math.floor(x+1e-6), m=Math.round((x-h)*60); return (h%12||12)+":"+String(m).padStart(2,"0")+(h<12?" am":" pm"); };
 const slotsOf = s => { const a=[]; for(let x=s.from;x+STEP<=s.to+1e-6;x+=STEP) a.push(+x.toFixed(4)); return a; };
 const $ = id => document.getElementById(id);
@@ -493,7 +493,7 @@ const EN=new WeakMap();
 function setLang(on){
   odia=on; document.documentElement.lang=on?"or":"en"; document.body.classList.toggle("odia",on);
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#msg,#paybox,#done,#result,.facts")?2:1});
-  for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+) \(sample amount\)$/), call=k.match(/^Call (\+.+)$/), o=n.parentElement.tagName==="H2"&&ODIA["H2 "+k]||ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]+" (ନମୁନା)":call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
+  for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+)$/), call=k.match(/^Call (\+.+)$/), o=n.parentElement.tagName==="H2"&&ODIA["H2 "+k]||ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]:call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
     if(!o) continue; EN.set(n,en); n.nodeValue=on?en.replace(k,o):en; }
   $("lang").textContent=on?"English":"ଓଡ଼ିଆ"; $("lang").lang=on?"en":"or"; $("err").textContent="";
   $("pause").textContent=T(stopped?"Play the pictures":"Pause the pictures"); drawDay(); drawForm(); drawPrep();

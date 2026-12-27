@@ -88,12 +88,12 @@ const slotsOf = s => { const a=[]; for(let x=s.from;x+STEP<=s.to+1e-6;x+=STEP) a
 let pid=0; const P=(n,f,v)=>({id:++pid,n,pay:pid%3?"online":"clinic",seen:f?"Follow-up visit":"First visit",type:v?"Video consultation":"Clinic visit",st:"booked"});
 const Q=[[P("Sample Patient A",1),P("Sample Patient B"),P("Sample Patient C",1),P("Sample Patient D",1,1)],
  [P("Sample Patient E"),P("Sample Patient F",1),P("Sample Patient G",1),P("Sample Patient H"),P("Sample Patient J",1)],
- [P("Sample Patient K",1),P("Sample Patient L",1),P("Sample Patient M"),P("Sample Patient N",1),P("Sample Patient O"),P("Sample Patient P",1,1)]];
+ [P("Sample Patient K",1),P("Sample Patient L",1),P("Sample Patient M"),P("Sample Patient N",1),P("Sample Patient O"),P("Sample Patient P",1,1)]].slice(0,SIT.length);
 Q.forEach((q,i)=>q.forEach((p,k)=>p.slot=slotsOf(SIT[i])[k]));
 Q.forEach((q,i)=>{ if(!isToday||SIT[i].from>hour()) return;
   if(SIT[i].to<=hour()) q.forEach((p,k)=>{p.st=k===1?"missed":"seen"; if(p.pay==="clinic"&&k!==1)p.pay="done"}); else ["seen","in","arrived","arrived"].forEach((s,k)=>{q[k].st=s; if(k<2&&q[k].pay==="clinic")q[k].pay="done"}); });
 const later=SIT.findIndex(s=>!isToday||s.to>hour()), lastSit=SIT.length-1;
-let R=[{code:"SJ-4186",name:"Sample Patient R",seen:"First visit",type:"Clinic visit",date:DATE,sit:lastSit,slot:slotsOf(SIT[lastSit])[6],pay:"clinic",last4:"0000"},{code:"SJ-7350",name:"Sample Patient S",seen:"Follow-up visit",type:"Clinic visit",date:openDays[1],sit:0,slot:slotsOf(SIT[0])[2],pay:"clinic",last4:"0000"}];
+let R=[{code:"SJ-4186",name:"Sample Patient R",seen:"First visit",type:"Clinic visit",date:DATE,sit:lastSit,slot:slotsOf(SIT[lastSit])[Q[lastSit].length],pay:"clinic",last4:"0000"},{code:"SJ-7350",name:"Sample Patient S",seen:"Follow-up visit",type:"Clinic visit",date:openDays[1],sit:0,slot:slotsOf(SIT[0])[2],pay:"clinic",last4:"0000"}];
 const web=load("sampleBookings",[]);
 web.forEach(b=>{ if(b.status==="requested") R.unshift({...b,web:1}); else if(b.date===DATE) Q[b.sit].push({id:++pid,n:b.name,seen:b.seen,type:b.type,st:b.status,code:b.code,slot:b.slot,pay:b.pay,last4:b.last4}); });
 Q.forEach(q=>q.sort((a,b)=>a.slot-b.slot));

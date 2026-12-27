@@ -12,28 +12,16 @@
   "whatsapp": "",
   "email": "info@drsweekruti.in",
   "slotMinutes": 15,
-  "sampleFee": 500,
+  "sampleFee": 600,
   "closedDays": [
     0
   ],
   "sittings": [
     {
-      "name": "Morning",
-      "from": 8,
-      "to": 9.5,
-      "text": "8:00 to 9:30 am"
-    },
-    {
-      "name": "Afternoon",
-      "from": 13.5,
-      "to": 15.5,
-      "text": "1:30 to 3:30 pm"
-    },
-    {
       "name": "Evening",
       "from": 17,
-      "to": 20,
-      "text": "5:00 to 8:00 pm"
+      "to": 19,
+      "text": "5:00 to 7:00 pm"
     }
   ],
   "servicePictures": "moving",

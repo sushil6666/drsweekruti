@@ -100,6 +100,6 @@ export const ODIA = {
   "Please share medical details and reports with the doctor, not here. This sample does not send messages, and your number stays in this browser tab.": "ରୋଗର ବିବରଣୀ ଓ ରିପୋର୍ଟ ଏଠାରେ ନୁହେଁ, ଡାକ୍ତରଙ୍କୁ ଦିଅନ୍ତୁ। ଏହି ନମୁନା କୌଣସି ବାର୍ତ୍ତା ପଠାଏ ନାହିଁ।",
   "This is a request. Your visit is fixed once the clinic replies with your code. Please share medical details and reports with the doctor, not in this message.": "ଏହା କେବଳ ଅନୁରୋଧ। କ୍ଲିନିକ କୋଡ୍ ସହ ଉତ୍ତର ଦେଲେ ସମୟ ନିଶ୍ଚିତ ହେବ। ରୋଗର ବିବରଣୀ ଓ ରିପୋର୍ଟ ଡାକ୍ତରଙ୍କୁ ଦିଅନ୍ତୁ, ଏହି ବାର୍ତ୍ତାରେ ନୁହେଁ।",
   "Morning": "ସକାଳ", "Afternoon": "ଅପରାହ୍ନ", "Evening": "ସନ୍ଧ୍ୟା",
-  "8:00 to 9:30 am": "8:00 ରୁ 9:30", "1:30 to 3:30 pm": "1:30 ରୁ 3:30", "5:00 to 8:00 pm": "5:00 ରୁ 8:00",
+  "8:00 to 9:30 am": "8:00 ରୁ 9:30", "1:30 to 3:30 pm": "1:30 ରୁ 3:30", "5:00 to 8:00 pm": "5:00 ରୁ 8:00", "5:00 to 7:00 pm": "5:00 ରୁ 7:00",
   "Today": "ଆଜି", "Tomorrow": "ଆସନ୍ତାକାଲି",
 };
