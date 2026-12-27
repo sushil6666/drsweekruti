@@ -141,6 +141,19 @@ test("the visit list changes with the concern", async ({ site }) => {
   await expect(site.locator("#plist")).toContainText("TSH"); expect(await site.locator("#plist").innerText()).not.toBe(first);
 });
 
+test("the message button answers, sends to WhatsApp and closes", async ({ site }) => {
+  const btn = site.locator("#chatbtn"), box = site.locator("#chat");
+  await expect(btn).toBeInViewport(); await expect(box).toBeHidden(); await btn.click(); await expect(box).toBeInViewport();
+  await site.locator("#qtime").click(); await expect(site.locator("#cans")).toContainText(/today at 5:00.pm/); await expect(site.locator("#cans")).toContainText("5:00 to 7:00 pm");
+  await site.locator("#qplace").click(); await expect(site.locator("#cans")).toContainText("Jayadev Vihar"); await expect(site.locator("#cans a")).toHaveAttribute("href", /google\.com\/maps/);
+  await site.evaluate(() => { window.open = u => { window.opened = u; }; });
+  await site.locator("#csend").click(); await expect(site.locator("#cerr")).toHaveText("Write your question first."); expect(await site.evaluate(() => window.opened)).toBeUndefined();
+  await site.locator("#cmsg").fill("Is the doctor on leave tomorrow?"); await site.locator("#csend").click();
+  expect(await site.evaluate(() => window.opened)).toBe("https://wa.me/?text=Is%20the%20doctor%20on%20leave%20tomorrow%3F");
+  await site.keyboard.press("Escape"); await expect(box).toBeHidden(); await expect(btn).toBeFocused();
+  await btn.click(); await site.locator("#qbook").click(); await expect(box).toBeHidden(); await expect(site.locator("#form")).toBeInViewport();
+});
+
 test("YouTube loads only after a tap, one video at a time", async ({ site }) => {
   expect(site.outside.filter(u => u.includes("youtube"))).toEqual([]);
   await site.locator(".play").nth(0).click(); await expect(site.locator(".vid iframe")).toHaveCount(1);
@@ -153,6 +166,7 @@ for (const [when, text] of [["2026-12-28T17:40:00+05:30", /Consulting now, until
 for (const lang of ["English", "Odia"])
   test("no serious accessibility problem in " + lang, async ({ site }) => {
     await site.emulateMedia({ reducedMotion: "reduce" }); if (lang === "Odia") await site.locator("#lang").click();
+    await site.locator("#chatbtn").click(); await site.locator("#qplace").click();
     const r = await new AxeBuilder({ page: site }).analyze();
     expect(r.violations.filter(v => ["serious", "critical"].includes(v.impact)).map(v => v.id + ": " + v.nodes.map(n => n.target).join(", "))).toEqual([]);
   });

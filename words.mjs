@@ -33,6 +33,11 @@ export const PREP = [
 ];
 
 export const ODIA = {
+  "Message the clinic": "କ୍ଲିନିକକୁ ମେସେଜ୍ କରନ୍ତୁ", "Close": "ବନ୍ଦ କରନ୍ତୁ",
+  "For timings, directions and appointments. Please do not send reports or medical details here.": "ସମୟ, ଠିକଣା ଓ ସାକ୍ଷାତ ପାଇଁ। ଦୟାକରି ଏଠାରେ ରିପୋର୍ଟ କିମ୍ବା ରୋଗର ବିବରଣୀ ପଠାନ୍ତୁ ନାହିଁ।",
+  "When can I come?": "କେବେ ଆସିପାରିବି?", "Where is the clinic?": "କ୍ଲିନିକ କେଉଁଠି?", "Your message": "ଆପଣଙ୍କ ମେସେଜ୍",
+  "Continue on WhatsApp": "WhatsAppରେ ପଠାନ୍ତୁ", "Write your question first.": "ପ୍ରଥମେ ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ।",
+  "In an emergency, call 108 or go to the nearest hospital.": "ଜରୁରୀ ଅବସ୍ଥାରେ 108କୁ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା ନିକଟସ୍ଥ ହସ୍ପିଟାଲକୁ ଯାଆନ୍ତୁ।",
   "Dr. Sweekruti Jena": "ଡା. ସ୍ୱୀକୃତି ଜେନା",
   "Services": "ଚିକିତ୍ସା ସେବା", "How it works": "କିପରି ସାକ୍ଷାତ କରିବେ", "About": "ଡାକ୍ତରଙ୍କ ବିଷୟରେ", "Location": "ଠିକଣା",
   "Book a visit": "ବୁକ୍ କରନ୍ତୁ", "H2 Book a visit": "ଡାକ୍ତରଙ୍କ ସାକ୍ଷାତ ସମୟ ବୁକ୍ କରନ୍ତୁ", "Call": "ଫୋନ୍ କରନ୍ତୁ", "Call the clinic": "କ୍ଲିନିକକୁ ଫୋନ୍ କରନ୍ତୁ",

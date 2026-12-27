@@ -188,6 +188,17 @@ footer dd{overflow-wrap:anywhere}
 .fine{border-top:1px solid #2c5a5d;margin-top:52px;padding-top:22px;color:#c4dcdc;font-size:16px}
 .bar{display:none}.bar.off{visibility:hidden}
 
+/* Message button, bottom right */
+.chatbtn{position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:24px;z-index:7;width:60px;height:60px;border:0;border-radius:50%;background:var(--teal);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 8px 22px rgba(11,59,62,.34)}
+.chatbtn:hover{background:#095c5a}.chatbtn svg{width:28px;height:28px}.chatbtn .x,.chatbtn[aria-expanded=true] .m{display:none}.chatbtn[aria-expanded=true] .x{display:block}
+.chat{position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:98px;z-index:7;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 190px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--rule),0 18px 50px rgba(11,59,62,.3);font-size:17px}
+.chat:focus{outline:0}.chat .hd{background:var(--deep);color:#fff;border:0;padding:18px 20px}.chat h2{font-size:22px;letter-spacing:0;line-height:1.25}.chat .hd p{color:#cfe3e3;font-size:16px;line-height:1.45;margin-top:4px}
+.chat .in{padding:16px 20px 18px}.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button,.quick a{border:0;border-radius:8px;background:var(--tint);color:var(--deep);font-weight:600;font-size:16px;line-height:1.3;padding:11px 13px;cursor:pointer;text-decoration:none}.quick button:hover,.quick a:hover{background:#cfe4e4}
+#cans:not(:empty){background:var(--pale);border-radius:8px;padding:12px 14px;margin-top:12px}#cans p+p{margin-top:4px}#cans a{color:var(--teal);font-weight:600}
+.chat label{display:block;font-weight:600;margin:14px 0 6px}.chat textarea{display:block;width:100%;height:66px;resize:vertical;font:inherit;color:inherit;border:1.5px solid #86a0a2;border-radius:8px;padding:10px 12px;background:#fff}
+.chat .btn{width:100%;margin-top:12px}#cerr{color:#a3261b;font-weight:600}#cerr:not(:empty){margin-top:8px}.chat .tiny{font-size:15px;line-height:1.4;color:var(--soft);margin-top:10px}
+@media (max-width:1400px){.chatbtn.off[aria-expanded=false]{visibility:hidden}}
+
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}header nav{display:none}.times{grid-template-columns:1fr;gap:18px}}
 @media (max-width:760px){
  body{font-size:17px}
@@ -204,6 +215,7 @@ footer dd{overflow-wrap:anywhere}
  header .wrap>.btn{display:none}.steps{gap:26px}.book,.two{gap:36px}
  .preview{padding:20px}#panel{position:static}
  footer{padding-bottom:104px}
+ .chatbtn{right:calc(16px + env(safe-area-inset-right));bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px}.chat{right:calc(16px + env(safe-area-inset-right));bottom:calc(152px + env(safe-area-inset-bottom));max-height:calc(100dvh - 230px)}
  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
 }
 @media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px}.shot{height:178px;margin:-18px -18px 14px}.logo{width:40px;height:36px}header strong{font-size:17px;gap:8px;white-space:nowrap}header .wrap{gap:10px;padding:0 16px}header .btn{white-space:nowrap;padding:9px 13px;font-size:16px}}
@@ -333,6 +345,18 @@ footer dd{overflow-wrap:anywhere}
   <p class="fine">In an emergency, call 108 or go to the nearest hospital. The information on this page is general and does not replace a consultation.</p>
 </div></footer>
 <div class="bar"><a class="btn line" href="tel:{{tel}}">Call</a><a class="btn" href="#book">Book a visit</a></div>
+<button class="chatbtn" id="chatbtn" type="button" aria-label="Message the clinic" aria-expanded="false" aria-controls="chat"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c5 0 8.5 3.1 8.5 7.2S17 18.4 12 18.4c-1.1 0-2.2-.2-3.100-.5L4.5 20l1.1-3.800C4.200 14.900 3.500 13.200 3.500 11.200 3.500 7.100 7 4 12 4Z"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chath" tabindex="-1" hidden>
+  <div class="hd"><h2 id="chath">Message the clinic</h2><p>For timings, directions and appointments. Please do not send reports or medical details here.</p></div>
+  <div class="in">
+    <div class="quick"><button type="button" id="qtime">When can I come?</button><button type="button" id="qplace">Where is the clinic?</button><a href="#book" id="qbook">Book a visit</a></div>
+    <div id="cans" role="status"></div>
+    <label for="cmsg">Your message</label><textarea id="cmsg" maxlength="500"></textarea><p id="cerr" role="alert"></p>
+    <button class="btn" id="csend" type="button">Continue on WhatsApp</button>
+    <p class="tiny">In an emergency, call 108 or go to the nearest hospital.</p>
+    <p class="tiny" id="cnote">In this sample, WhatsApp asks you to choose a chat. On the real website it opens the clinic's chat.</p>
+  </div>
+</div>
 <script>
 const WHATSAPP = {{whatsappJson}}, CLOSED = {{closedJson}}, SAMPLE = {{sampleJson}};
 // Sample only: this browser tab remembers test bookings so the clinic board can show them
@@ -520,12 +544,24 @@ function setLang(on){
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#sum,#msg,#paybox,#otpbox,#okmark,#done,#result,.facts")?2:1});
   for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+)$/), call=k.match(/^Call (\+.+)$/), o=n.parentElement.tagName==="H2"&&ODIA["H2 "+k]||ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]:call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
     if(!o) continue; EN.set(n,en); n.nodeValue=on?en.replace(k,o):en; }
-  $("lang").textContent=on?"English":"ଓଡ଼ିଆ"; $("lang").lang=on?"en":"or"; $("err").textContent="";
+  $("lang").textContent=on?"English":"ଓଡ଼ିଆ"; $("lang").lang=on?"en":"or"; $("err").textContent=$("cerr").textContent=""; $("cans").replaceChildren(); cLabel();
   $("pause").textContent=T(stopped?"Play the pictures":"Pause the pictures"); drawDay(); drawForm(); drawPrep(); telState();
 }
 $("lang").onclick=()=>setLang(!odia);
+// Message button: answers timings and address at once, anything else goes to WhatsApp
+const chat=$("chat"), cbtn=$("chatbtn"), cLabel=()=>cbtn.setAttribute("aria-label",T(chat.hidden?"Message the clinic":"Close"));
+function showChat(on,back){ chat.hidden=!on; cbtn.setAttribute("aria-expanded",on); cLabel(); if(on) chat.focus({preventScroll:true}); else if(back) cbtn.focus({preventScroll:true}); }
+cbtn.onclick=()=>showChat(chat.hidden,true);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !chat.hidden) showChat(false,true); });
+const answer=(...n)=>$("cans").replaceChildren(...n.map(x=>{ if(x.nodeType) return x; const p=document.createElement("p"); p.textContent=x; return p; }));
+$("qtime").onclick=()=>answer($("status").textContent,SITTINGS.map(x=>x.text).join(", ")+". "+T("{{clinic}}. Monday to Saturday."));
+$("qplace").onclick=()=>{ const a=document.querySelector("footer .act a").cloneNode(true); a.className=""; answer($("visit").querySelector("address").textContent,a); };
+$("qbook").onclick=()=>showChat(false);
+$("csend").onclick=()=>{ const m=$("cmsg").value.trim(); $("cerr").textContent=m?"":T("Write your question first."); if(!m) return $("cmsg").focus();
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m),"_blank","noopener"); };
+$("cnote").hidden=!SAMPLE;
 // The fixed phone buttons step aside while the booking form is on screen
-if("IntersectionObserver" in window) new IntersectionObserver(e=>document.querySelector(".bar").classList.toggle("off",e[0].isIntersecting),{rootMargin:"-35% 0px -20% 0px"}).observe($("form"));
+if("IntersectionObserver" in window) new IntersectionObserver(e=>[document.querySelector(".bar"),cbtn].forEach(x=>x.classList.toggle("off",e[0].isIntersecting)),{rootMargin:"-35% 0px -20% 0px"}).observe($("form"));
 if(!SAMPLE) $("panel").prepend($("msgwrap"));
 drawPrep(); drawDay(); drawForm(); setInterval(drawDay,60000);
 </script>
