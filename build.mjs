@@ -1,6 +1,7 @@
 // Builds index.html (one self-contained file) from details.json and template.html.  Run: node build.mjs
 import { readFileSync as read, writeFileSync, existsSync } from "node:fs";
 import { PICS } from "./pictures.mjs";
+import { ODIA, PREP } from "./words.mjs";
 const d = JSON.parse(read("details.json", "utf8"));
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 if (d.live && !(d.registration && d.whatsapp)) { console.error("Cannot go live: add registration and whatsapp in details.json first."); process.exit(1); }
@@ -16,12 +17,17 @@ const v = {
   ...Object.fromEntries(Object.entries(d).filter(([, x]) => typeof x === "string").map(([k, x]) => [k, esc(x)])),
   specialityLower: esc(d.speciality.toLowerCase()), tel: d.phone.replace(/\s/g, ""), mapQuery: encodeURIComponent(d.address),
   font: "data:font/woff2;base64," + b64("fonts/anek-latin.woff2"),
+  fontOdia: "data:font/woff2;base64," + b64("fonts/anek-odia.woff2"),
+  odiaJson: JSON.stringify(ODIA).replace(/</g, "\\u003c"), prepJson: JSON.stringify(PREP).replace(/</g, "\\u003c"), prepareVideo: d.prepareVideo,
+  prepNote: d.live ? "" : '<p class="tag">Sample text. Dr. Jena must approve it before it goes live.</p>',
+  videos: d.videos.map(x => `\n    <li><div class="vid" data-v="${esc(x.id)}"><svg class="pic" viewBox="0 0 320 200" aria-hidden="true">${PICS[x.icon].replaceAll("#hc", "#hc2").replaceAll('"hc"', '"hc2"')}</svg><button class="play" type="button"><i aria-hidden="true"></i><span class="vh">Play video</span></button></div><h3>${esc(x.title)}</h3></li>`).join(""),
+  youtube: esc(d.social.YouTube), social: Object.entries(d.social).map(([k, u]) => `<a class="btn line" target="_blank" rel="noopener" href="${esc(u)}">${esc(k)}</a>`).join(""),
   robots: d.live ? "" : '<meta name="robots" content="noindex, nofollow">',
   strip: d.live ? "" : `<div class="demo"><div class="wrap">Sample for ${esc(d.name)} to review. This is not her live website, and it is not connected to the clinic.<a id="board" href="clinic/" hidden>See the clinic board</a></div></div>`,
   photo: pic ? `<img src="data:image/${pic.endsWith("png") ? "png" : pic.endsWith("webp") ? "webp" : "jpeg"};base64,${b64(pic)}" alt="${esc(d.name)}">` : d.live ? "" : '<div class="ph"><b>SJ</b>Your photo goes here</div>',
   conditions: d.conditions.map(c => `\n    <li><div class="shot"><svg class="pic" viewBox="0 0 320 200" aria-hidden="true">${PICS[c.icon]}</svg>${shot(c.photo)}</div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`).join(""),
   education: d.education.map(row).join("\n      "),
-  research: `<div><dt>Selected research</dt>${d.research.map(([a, b]) => `<dd>${esc(a)}. ${esc(b)}.</dd>`).join("")}</div>`,
+  research: !d.showResearch ? "" : `<div><dt>Selected research</dt>${d.research.map(([a, b]) => `<dd>${esc(a)}. ${esc(b)}.</dd>`).join("")}</div>`,
   registrationText: d.registration ? esc(d.registration) : '<span class="todo">Number to be added by Dr. Jena</span>',
   whatsappJson: JSON.stringify(d.live ? d.whatsapp : ""), sittingsJson: JSON.stringify(d.sittings), closedJson: JSON.stringify(d.closedDays), sampleJson: JSON.stringify(!d.live), 
   logo: LOGO, icon: "data:image/svg+xml," + encodeURIComponent(LOGO.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace("<path ", '<path fill="#0053ff" ')),

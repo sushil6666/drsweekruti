@@ -37,6 +37,18 @@
     }
   ],
   "servicePictures": "moving",
+  "showResearch": false,
+  "social": {
+    "YouTube": "https://www.youtube.com/@Dr.SweekrutiJena",
+    "Instagram": "https://www.instagram.com/drsweekrutijena",
+    "Facebook": "https://www.facebook.com/share/1ASh67Zywn/"
+  },
+  "prepareVideo": "tXR-Jv-LG2w",
+  "videos": [
+    { "id": "Dz2sWXXwpsY", "icon": "drop", "title": "Passing urine often: is it a sign of diabetes?" },
+    { "id": "VMRYEHuQPiY", "icon": "blood", "title": "Pomegranate for haemoglobin: does it help?" },
+    { "id": "bO3-v5GSwWg", "icon": "thyroid", "title": "Thyroid: do you need a full body test every time?" }
+  ],
   "conditions": [
     {
       "icon": "thyroid",

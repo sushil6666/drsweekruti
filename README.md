@@ -8,6 +8,8 @@ A sample website prepared for Dr. Jena to review. It is **not her official websi
 | `details.json` | All her details: timings, phone, address, conditions, education |
 | `template.html` | Page design |
 | `board.html` | Clinic board design (sample, invented patients) |
+| `words.mjs` | Odia text and the "Before your visit" lists |
+| `pictures.mjs` | Moving pictures |
 | `build.mjs` | Builds `index.html` and `clinic.html` from the files above |
 | `index.html` | The finished page, one file, works offline |
 | `images/` | Put her photo here as `dr-jena.jpg` |
@@ -24,6 +26,8 @@ A sample website prepared for Dr. Jena to review. It is **not her official websi
 - [ ] Current position and memberships
 - [ ] Condition descriptions and "What to bring" text
 - [ ] Consultation fee, slot length and refund rule
+- [ ] Odia text, spelling of her name in Odia, and the "Before your visit" lists
+- [ ] Which videos to show, and her social media links
 - [ ] Photo: a file she has given, with her permission to use it
 
 ## Private demo
@@ -44,6 +48,8 @@ After she approves, fill in `registration` and `whatsapp` (such as `91XXXXXXXXXX
 ## Rules for this repo
 - No patient names, reports or messages, ever.
 - No patient testimonials, "best doctor" claims, before and after photos, or discount offers.
+
+Her videos play from YouTube only after a visitor taps them. Set `showResearch` to `true` in `details.json` to show her research papers.
 
 The service cards use moving pictures drawn for this site (`pictures.mjs`). Set `servicePictures` to `photos` in `details.json` to use still photos instead. Those are free stock photos from [Pexels](https://www.pexels.com/license/), loaded from its servers. Their numbers and photographers are in `details.json`. Before going live, save copies in `images/` so the site does not depend on another company.
 
