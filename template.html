@@ -121,6 +121,9 @@ legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
 .done .btn{margin-top:12px;background:var(--ink)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fields input,.fields select{width:100%;height:50px;border:1.5px solid #86a0a2;border-radius:8px;background:#fff;padding:0 12px}
+#telset{grid-column:1/-1}.telrow{display:flex;gap:10px;align-items:center;max-width:460px}.telrow input{flex:1;min-width:0}.telrow .btn{height:50px;padding:0 22px}
+#okmark{color:var(--teal);font-weight:680;white-space:nowrap}#okmark::before{content:"";display:inline-block;width:14px;height:7px;border:solid var(--teal);border-width:0 0 3px 3px;transform:rotate(-45deg);margin:0 9px 5px 2px}
+#telset .err{margin-top:6px;min-height:0}#otpbox .paid{background:var(--tint);max-width:460px;margin:12px 0 0}#otpbox .otpin{display:flex;gap:10px;margin-top:6px}#otpbox .otpin input{flex:1;min-width:0;margin:0}#otpbox .otpin .btn{margin:0}
 .err{color:#a3172b;font-weight:600;min-height:1.6em;margin-top:10px}
 .preview{background:var(--tint);border-radius:14px;padding:26px}
 .msg{background:#fff;border-radius:12px 12px 2px 12px;padding:15px 17px;margin:16px 0;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
@@ -253,7 +256,7 @@ footer dd{overflow-wrap:anywhere}
       <div class="fields">
         <div><label class="lab" for="name">Patient's name</label><input id="name" autocomplete="name" required aria-describedby="err"></div>
         <div><label class="lab" for="seen">Seen Dr. Jena before?</label><select id="seen"><option value="First visit">No, first visit</option><option value="Follow-up visit">Yes, follow-up visit</option></select></div>
-        <div id="telset"><label class="lab" for="tel">WhatsApp number</label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10 digits" aria-describedby="err"></div>
+        <div id="telset"><label class="lab" for="tel">WhatsApp number</label><div class="telrow"><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10 digits" aria-describedby="telerr"><button class="btn" type="button" id="verify">Verify</button><span id="okmark" hidden></span></div><p class="err" id="telerr" role="alert"></p><div id="otpbox"></div></div>
       </div>
       <fieldset id="payset" style="margin-top:26px"><legend>Consultation fee, ₹{{fee}}</legend><div class="opts">
         <label><input type="radio" name="pay" value="clinic" checked><span>Pay at the clinic</span></label>
@@ -403,24 +406,29 @@ function drawMsg(){
   $("msg").textContent = !SAMPLE ? "Namaskar, I would like to request an appointment with {{name}}.\n\n"+lines+"\n\nPlease reply with this code to confirm."
     : online ? "Namaskar, your visit to {{name}} is confirmed.\n\n"+lines+"\nFee: "+FEE+" paid online (sample)"
     : "Namaskar, we have received your request to see {{name}}. The clinic will confirm it soon.\n\n"+lines+"\nFee: "+FEE+" to pay at the clinic (sample)";
-  $("go").textContent = T(!SAMPLE ? "Send on WhatsApp" : okTel ? (online && !paid ? "Continue to payment" : "Book this slot") : "Get code on WhatsApp");
+  $("go").textContent = T(!SAMPLE ? "Send on WhatsApp" : online && !paid ? "Continue to payment" : "Book this slot");
   $("go").hidden = SAMPLE && (sent || !!$("paybox").querySelector("button"));
 }
 function panel(title,text){ const box=document.createElement("div"), h=document.createElement("b"), p=document.createElement("p"); box.className="paid"; h.textContent=title; p.textContent=text; box.append(h,p); $("paybox").replaceChildren(box); return box; }
 function button(text,cls,fn){ const b=document.createElement("button"); b.type="button"; b.className=cls; b.textContent=text; b.onclick=fn; return b; }
 // Sample OTP: made and checked in this page. The real one must be made, sent and checked by the server
 function otpStep(note){
-  otp=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000); tries=0; const t=telNow();
-  const box=panel("Confirm your WhatsApp number","A 4-digit code goes to the number ending "+t.slice(-4)+".");
-  const m=document.createElement("p"), sm=document.createElement("small"); m.className="otp"; sm.textContent="Sample WhatsApp message. Nothing was sent."; m.append("Your code is "+otp+". Do not share it with anyone.",sm);
-  const l=document.createElement("label"), i=document.createElement("input"), e=document.createElement("p"); l.textContent="Enter the code"; i.id="otp"; i.inputMode="numeric"; i.autocomplete="one-time-code"; i.maxLength=4; l.append(i); e.className="bad"; e.setAttribute("role","alert"); e.textContent=note||"";
-  const check=()=>{ if(i.value.trim()===otp){ okTel=t; if(payWay()==="online") payStep(); else finish(); return; }
-    if(++tries>=3) return otpStep("Three wrong tries. Here is a new code."); e.textContent="That code is not right. Check it and try again."; i.select(); };
-  i.addEventListener("input",ev=>ev.stopPropagation()); i.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); check(); } });
-  box.append(m,l,e,button("Confirm number","btn",check),button("Send a new code","again",()=>otpStep("A new code is ready."))); drawMsg(); i.focus();
+  otp=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000); tries=0; const t=telNow(), mk=(tag,text,cls)=>{ const n=document.createElement(tag); n.textContent=text; if(cls) n.className=cls; return n; };
+  const box=mk("div","","paid"), m=mk("p","Your code is "+otp+". Do not share it with anyone.","otp"), row=mk("div","","otpin"), l=mk("label",T("Enter the 6-digit code")), i=document.createElement("input"), e=mk("p",note?T(note):"","bad");
+  m.lang="en"; m.append(mk("small","Sample WhatsApp message to the number ending "+t.slice(-4)+". Nothing was sent."));
+  l.htmlFor=i.id="otp"; i.inputMode="numeric"; i.autocomplete="one-time-code"; i.maxLength=6; e.setAttribute("role","alert");
+  const check=()=>{ if(i.value.trim()===otp){ okTel=t; telState(); drawMsg(); $("go").focus({preventScroll:true}); return; }
+    if(++tries>=3) return otpStep("Three wrong tries. Here is a new code."); e.textContent=T("That code is not right. Check it and try again."); i.select(); };
+  i.addEventListener("input",ev=>{ ev.stopPropagation(); if(i.value.trim()===otp) check(); }); i.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); check(); } });
+  row.append(i,button(T("Confirm"),"btn",check)); box.append(m,l,row,e,button(T("Send a new code"),"again",()=>otpStep("A new code is ready.")));
+  $("otpbox").replaceChildren(box); $("telerr").textContent=""; i.focus();
 }
+// Shows "Verified" beside the number, or the Verify button when the number is new or changed
+function telState(){ const ok=!!okTel && telNow()===okTel; $("verify").hidden=ok; $("okmark").hidden=!ok; $("okmark").textContent=T("Verified"); if(ok) $("otpbox").replaceChildren(); }
+function verify(){ if(!telNow()){ $("telerr").textContent=T("Enter a 10-digit WhatsApp number. For this sample, any number starting with 6 to 9 works."); $("tel").focus(); return; } otpStep(); }
+$("verify").onclick=verify;
 function payStep(){
-  panel("Number confirmed. Pay "+FEE+" online","On the real site, UPI and card payment opens here through a secure payment company, and the fee goes to the clinic's account.")
+  panel("Pay "+FEE+" online","On the real site, UPI and card payment opens here through a secure payment company, and the fee goes to the clinic's account.")
     .append(button("Pretend to pay, no money is taken","btn",()=>{ paid=true; finish(); })); drawMsg(); $("paybox").querySelector("button").focus();
 }
 function finish(){
@@ -437,15 +445,15 @@ $("form").addEventListener("input",e=>{
   $("done").replaceChildren();
   const k=e.target.name;
   if(sent){ sent=false; paid=false; code=newCode(); drawForm(); }
-  if(SAMPLE){ $("paybox").replaceChildren(); if(okTel && telNow()!==okTel) okTel=""; }
+  if(SAMPLE){ $("paybox").replaceChildren(); if(e.target.id==="tel"){ if(telNow()!==okTel) okTel=""; $("otpbox").replaceChildren(); $("telerr").textContent=""; telState(); } }
   if(k==="day"||k==="sit"||k==="slot"){ pick[k]=+e.target.value; drawForm(); document.querySelector("[name="+k+"]:checked").focus({preventScroll:true}); }
   if(e.target.id==="name"||e.target.id==="tel") $("err").textContent="";
   drawMsg(); });
 $("form").addEventListener("submit",e=>{ e.preventDefault();
   if(!$("name").value.trim()){ $("err").textContent=T("Enter the patient's name so the clinic knows who is coming."); $("name").focus(); return; }
   if(SAMPLE){
-    if(!telNow()){ $("err").textContent=T("Enter a 10-digit WhatsApp number. For this sample, any number starting with 6 to 9 works."); $("tel").focus(); return; }
-    if(okTel!==telNow()) otpStep(); else if(payWay()==="online") payStep(); else finish();
+    if(okTel!==telNow() || !okTel){ if(telNow() && $("otp")) $("otp").focus(); else verify(); if(telNow()) $("telerr").textContent=T("Verify your WhatsApp number first."); $("telset").scrollIntoView({block:"center"}); return; }
+    if(payWay()==="online") payStep(); else finish();
     return; }
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent($("msg").textContent),"_blank","noopener");
   sent = true;
@@ -492,11 +500,11 @@ document.querySelectorAll(".vid").forEach(v=>{ const cover=[...v.childNodes]; v.
 const EN=new WeakMap();
 function setLang(on){
   odia=on; document.documentElement.lang=on?"or":"en"; document.body.classList.toggle("odia",on);
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#msg,#paybox,#done,#result,.facts")?2:1});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#msg,#paybox,#otpbox,#okmark,#done,#result,.facts")?2:1});
   for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+)$/), call=k.match(/^Call (\+.+)$/), o=n.parentElement.tagName==="H2"&&ODIA["H2 "+k]||ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]:call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
     if(!o) continue; EN.set(n,en); n.nodeValue=on?en.replace(k,o):en; }
   $("lang").textContent=on?"English":"ଓଡ଼ିଆ"; $("lang").lang=on?"en":"or"; $("err").textContent="";
-  $("pause").textContent=T(stopped?"Play the pictures":"Pause the pictures"); drawDay(); drawForm(); drawPrep();
+  $("pause").textContent=T(stopped?"Play the pictures":"Pause the pictures"); drawDay(); drawForm(); drawPrep(); telState();
 }
 $("lang").onclick=()=>setLang(!odia);
 drawPrep(); drawDay(); drawForm(); setInterval(drawDay,60000);

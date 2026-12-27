@@ -37,7 +37,7 @@ const v = {
   registrationText: d.registration ? esc(d.registration) : '<span class="todo">Number to be added by Dr. Jena</span>',
   whatsappJson: JSON.stringify(d.live ? d.whatsapp : ""), sittingsJson: JSON.stringify(d.sittings), closedJson: JSON.stringify(d.closedDays), sampleJson: JSON.stringify(!d.live), 
   logo: LOGO, icon: "data:image/svg+xml," + encodeURIComponent(LOGO.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace("<path ", '<path fill="#0053ff" ')),
-  how1: d.live ? "Pick a day and time below. WhatsApp opens with your message and a booking code, ready to send." : "Pick a time slot, then confirm your WhatsApp number with a 4-digit code.",
+  how1: d.live ? "Pick a day and time below. WhatsApp opens with your message and a booking code, ready to send." : "Pick a time slot, then verify your WhatsApp number with a 6-digit code.",
   how2: d.live ? "The clinic replies with the same code to fix your visit. Ask them if you need to come fasting." : "Pay online and your slot is confirmed at once. Or pay at the clinic, and the front desk accepts your request.",
   msgTitle: d.live ? "Your WhatsApp message to the clinic" : "The WhatsApp message you will get",
   bookNote: d.live ? "This is a request. Your visit is fixed once the clinic replies with your code. Please share medical details and reports with the doctor, not in this message." : "Please share medical details and reports with the doctor, not here. This sample does not send messages, and your number stays in this browser tab.",
