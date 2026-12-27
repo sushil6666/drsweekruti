@@ -11,6 +11,8 @@
   "landline": "0674 236 1347",
   "whatsapp": "",
   "email": "info@drsweekruti.in",
+  "slotMinutes": 15,
+  "sampleFee": 500,
   "closedDays": [0],
   "sittings": [
     {"name": "Morning", "from": 8, "to": 9.5, "text": "8:00 to 9:30 am"},
