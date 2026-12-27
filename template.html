@@ -36,7 +36,9 @@ header strong{display:flex;align-items:center;gap:11px;margin-right:auto;font-si
 header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;font-weight:700;white-space:nowrap}
 header nav a:hover{color:var(--teal);text-decoration:underline}
-header .btn{padding:10px 18px}
+header .btn{padding:10px 18px}header strong,header .btn{white-space:nowrap}
+@media (max-width:1180px){.odia header .wrap{gap:18px}.odia header nav{gap:18px;font-size:17px}}
+@media (max-width:1080px){.odia header nav{display:none}}
 
 .hero{background:var(--tint);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
