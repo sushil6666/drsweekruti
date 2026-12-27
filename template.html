@@ -79,13 +79,17 @@ section{padding:84px 0}
 .sig{animation:2.8s ease-in infinite}.sl{animation-name:sigl}.sr{animation-name:sigr}@keyframes sigl{0%{opacity:0;transform:none}15%{opacity:1}45%{transform:translate(-8px,17px)}85%{opacity:1}100%{opacity:0;transform:translate(-34px,32px)}}@keyframes sigr{0%{opacity:0;transform:none}15%{opacity:1}45%{transform:translate(8px,17px)}85%{opacity:1}100%{opacity:0;transform:translate(34px,32px)}}
 .cap{animation:cap 2.8s ease-out infinite}@keyframes cap{0%,20%,100%{transform:none}8%{transform:scale(1.04,1.12)}}
 .fall{animation:fall 3.6s ease-in infinite;animation-delay:calc(var(--i)*.5s)}@keyframes fall{0%{opacity:0;transform:translateY(-44px)}20%{opacity:1}55%,80%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.pop{transform-origin:center bottom!important;animation:pop 5s ease-out infinite;animation-delay:calc(var(--i)*.7s)}@keyframes pop{0%{opacity:0;transform:scale(.6)}14%,72%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
+.ping{animation:ping 2.4s ease-out infinite}@keyframes ping{0%{opacity:1;transform:none}80%,100%{opacity:0;transform:scale(3.2)}}
+.pore{animation:pore 5s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}@keyframes pore{0%,100%{transform:scale(.35)}50%{transform:scale(1.25)}}
+.up{animation:up 3.2s ease-out infinite;animation-delay:calc(var(--i)*.5s)}@keyframes up{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+.high{transform-origin:center bottom!important;animation:high 2.4s ease-in-out infinite}@keyframes high{0%,100%{transform:rotate(48deg)}50%{transform:rotate(80deg)}}
 .still .pic *{animation-play-state:paused!important}
 .condhead{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline}
 .pause{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;padding:6px 0}
 .cards p{color:var(--soft);margin-top:6px;font-size:17px;line-height:1.45}
-.cards .ask{background:var(--deep);border-color:var(--deep);color:#fff;display:flex;flex-direction:column}
-.cards .ask p{color:#c4dcdc}
-.cards .ask a{margin-top:auto;padding-top:14px;font-weight:600}
+.ask{background:var(--deep);color:#fff;border-radius:12px;margin-top:16px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.ask b{font-size:20px;display:block}.ask .btn{background:#fff;color:var(--teal)}.ask .btn:hover{background:var(--tint)}
 
 .how{background:var(--pale)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px;counter-reset:s}
@@ -173,7 +177,7 @@ footer dd{overflow-wrap:anywhere}
  footer{padding-bottom:104px}
  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px;z-index:6}
 }
-@media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px}.pic{width:calc(100% + 36px);margin:-18px -18px 14px}.cards .ask a{display:inline-block}}
+@media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px}.pic{width:calc(100% + 36px);margin:-18px -18px 14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic *{animation:none!important}.pause{display:none}}
 </style>
 </head>
@@ -181,7 +185,7 @@ footer dd{overflow-wrap:anywhere}
 {{strip}}
 <header><div class="wrap">
   <strong>{{name}}</strong>
-  <nav aria-label="Main"><a href="#conditions">Conditions</a><a href="#how">How it works</a><a href="#about">About</a><a href="#visit">Location</a></nav>
+  <nav aria-label="Main"><a href="#conditions">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#visit">Location</a></nav>
   <a class="btn" href="#book">Book a visit</a>
 </div></header>
 <main>
@@ -199,10 +203,10 @@ footer dd{overflow-wrap:anywhere}
 </div></div>
 
 <section id="conditions"><div class="wrap">
-  <div class="condhead"><h2>Conditions treated</h2><button class="pause" id="pause" type="button">Pause the pictures</button></div>
+  <div class="condhead"><h2>Services</h2><button class="pause" id="pause" type="button">Pause the pictures</button></div>
   <ul class="cards">{{conditions}}
-    <li class="ask"><h3>Not sure?</h3><p>Tell the clinic what is troubling you and they will guide you.</p><a href="tel:{{tel}}">Call {{phone}}</a></li>
   </ul>
+  <div class="ask"><p><b>Not sure if this is the right doctor?</b> Tell the clinic what is troubling you and they will guide you.</p><a class="btn" href="tel:{{tel}}">Call {{phone}}</a></div>
 </div></section>
 
 <section id="how" class="how"><div class="wrap">
