@@ -490,7 +490,7 @@ const EN=new WeakMap();
 function setLang(on){
   odia=on; document.documentElement.lang=on?"or":"en"; document.body.classList.toggle("odia",on);
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#msg,#paybox,#done,#result,.facts")?2:1});
-  for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+) \(sample amount\)$/), call=k.match(/^Call (\+.+)$/), o=ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]+" (ନମୁନା)":call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
+  for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+) \(sample amount\)$/), call=k.match(/^Call (\+.+)$/), o=n.parentElement.tagName==="H2"&&ODIA["H2 "+k]||ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]+" (ନମୁନା)":call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
     if(!o) continue; EN.set(n,en); n.nodeValue=on?en.replace(k,o):en; }
   $("lang").textContent=on?"English":"ଓଡ଼ିଆ"; $("lang").lang=on?"en":"or"; $("err").textContent="";
   $("pause").textContent=T(stopped?"Play the pictures":"Pause the pictures"); drawDay(); drawForm(); drawPrep();
