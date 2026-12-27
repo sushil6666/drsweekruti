@@ -39,8 +39,9 @@ To update it, run both commands, then commit and push:
 
 `node make-private-demo.mjs clinic.html private-demo/clinic YOUR-CODE`
 
-The clinic board, tracking, WhatsApp OTP, time slots and payment are samples. The sample OTP is made in the page and proves nothing. The real OTP must be made, sent and checked on a server through the WhatsApp Business API. The fee in `details.json` (`sampleFee`) is not her real fee. When `live` is `true`, slots and payment are switched off until the real booking system and payment account exist. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
- **Never commit the code or the link.**
+The clinic board, tracking, WhatsApp OTP, time slots and payment are samples. The sample OTP is made in the page and proves nothing. The real OTP must be made, sent and checked on a server through the WhatsApp Business API. The fee in `details.json` (`sampleFee`) must be confirmed by her before going live. When `live` is `true`, slots and payment are switched off until the real booking system and payment account exist. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
+
+**Never commit the code or the link.**
 
 ## Test the website
 Uses [Playwright](https://github.com/microsoft/playwright). It checks booking, payment choices, the clinic board, tracking, Odia, links, screen sizes and accessibility.
@@ -62,4 +63,4 @@ Her videos play from YouTube only after a visitor taps them. Set `showResearch` 
 
 The service cards use moving pictures drawn for this site (`pictures.mjs`). Set `servicePictures` to `photos` in `details.json` to use still photos instead. Those are free stock photos from [Pexels](https://www.pexels.com/license/), loaded from its servers. Their numbers and photographers are in `details.json`. Before going live, save copies in `images/` so the site does not depend on another company.
 
-Details came from drsweekruti.in and the CARE Hospitals website in December 2026. The font is Anek Latin, under the licence in `fonts/`.
+Details came from drsweekruti.in and the CARE Hospitals website in December 2026. The timings and fee were updated on 27 December 2026 and still need her confirmation. The fonts are Anek Latin and Anek Odia, under the licence in `fonts/`. The social media logos come from Simple Icons.
