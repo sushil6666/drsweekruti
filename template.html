@@ -66,28 +66,25 @@ section{padding:84px 0}
 .cards li{overflow:hidden}
 .shot{position:relative;height:158px;margin:-24px -22px 18px;background:var(--tint);overflow:hidden}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z));transform-origin:var(--o)}
-.pic{display:block;width:100%;height:100%;padding:18px 0}
-.pic *{transform-box:fill-box;transform-origin:center}
-.f0{fill:#fff}.f1{fill:var(--teal)}.f3{fill:#a9d2d1}.f4{fill:var(--sun)}
-.l1,.l2,.l3,.l4{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4;stroke:var(--teal)}.l2{stroke:#8fbcbb;stroke-width:3}.l3{stroke:#8fbcbb;stroke-width:2;stroke-dasharray:4 5}.l4{stroke:#d99a12;stroke-width:3}
+.pic{display:block;width:100%;height:100%;overflow:visible}
+.pic *{transform-box:view-box}
 /* Moving pictures */
-.beat{animation:beat 2.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.18)}}
-.draw{stroke-dasharray:100;animation:draw 5s ease-in-out infinite}@keyframes draw{0%{stroke-dashoffset:100}55%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.wingl{transform-origin:right center!important;animation:wing 3s ease-in-out infinite}.wingr{transform-origin:left center!important;animation:wing 3s ease-in-out infinite}@keyframes wing{50%{transform:scale(1.13,1.05)}}
-.out{animation:3s ease-out infinite}.o1{animation-name:outl}.o2{animation-name:outr}@keyframes outl{0%,20%{opacity:0;transform:none}45%{opacity:1}100%{opacity:0;transform:translate(-42px,-16px)}}@keyframes outr{0%,20%{opacity:0;transform:none}45%{opacity:1}100%{opacity:0;transform:translate(42px,-16px)}}
-.day{fill:#a9d2d1;animation:day 6s linear infinite;animation-delay:calc(var(--i)*.5s - 6s)}@keyframes day{0%,7%{fill:var(--teal);transform:scale(1.3)}16%,100%{fill:#a9d2d1;transform:none}}
-.spin{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.needle{transform-origin:center bottom!important;animation:needle 4.5s ease-in-out infinite}@keyframes needle{0%,100%{transform:rotate(58deg)}45%{transform:rotate(-8deg)}58%{transform:rotate(5deg)}68%,82%{transform:none}}
-.grow{transform-origin:center bottom!important;animation:grow 5s ease-in-out infinite}@keyframes grow{0%,8%,100%{transform:scale(.55)}60%,88%{transform:none}}
-.level{animation:level 5s ease-in-out infinite}@keyframes level{0%,8%,100%{transform:translateY(35px)}60%,88%{transform:none}}
-.sig{animation:2.8s ease-in infinite}.sl{animation-name:sigl}.sr{animation-name:sigr}@keyframes sigl{0%{opacity:0;transform:none}15%{opacity:1}45%{transform:translate(-8px,17px)}85%{opacity:1}100%{opacity:0;transform:translate(-34px,32px)}}@keyframes sigr{0%{opacity:0;transform:none}15%{opacity:1}45%{transform:translate(8px,17px)}85%{opacity:1}100%{opacity:0;transform:translate(34px,32px)}}
-.cap{animation:cap 2.8s ease-out infinite}@keyframes cap{0%,20%,100%{transform:none}8%{transform:scale(1.04,1.12)}}
-.fall{animation:fall 3.6s ease-in infinite;animation-delay:calc(var(--i)*.5s)}@keyframes fall{0%{opacity:0;transform:translateY(-44px)}20%{opacity:1}55%,80%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-.pop{transform-origin:center bottom!important;animation:pop 5s ease-out infinite;animation-delay:calc(var(--i)*.7s)}@keyframes pop{0%{opacity:0;transform:scale(.6)}14%,72%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
-.ping{animation:ping 2.4s ease-out infinite}@keyframes ping{0%{opacity:1;transform:none}80%,100%{opacity:0;transform:scale(3.2)}}
-.pore{animation:pore 5s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}@keyframes pore{0%,100%{transform:scale(.35)}50%{transform:scale(1.25)}}
-.up{animation:up 3.2s ease-out infinite;animation-delay:calc(var(--i)*.5s)}@keyframes up{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
-.high{transform-origin:center bottom!important;animation:high 2.4s ease-in-out infinite}@keyframes high{0%,100%{transform:rotate(48deg)}50%{transform:rotate(80deg)}}
+.m-beat{animation:beat 2.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.1)}}
+.m-heart{animation:heart 1.6s ease-in-out infinite}@keyframes heart{0%,40%,100%{transform:none}14%{transform:scale(1.07)}26%{transform:scale(1.01)}32%{transform:scale(1.05)}}
+.m-fly{animation:fly 3.6s ease-out infinite backwards;animation-delay:calc(var(--i)*.45s)}@keyframes fly{0%{opacity:0;transform:none}18%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.m-needle{animation:needle 5s ease-in-out infinite}@keyframes needle{0%,100%{transform:rotate(-62deg)}40%{transform:rotate(38deg)}54%{transform:rotate(12deg)}66%,84%{transform:rotate(20deg)}}
+.m-line{stroke-dasharray:100;animation:line 4.8s ease-in-out infinite}@keyframes line{0%,30%{stroke-dashoffset:100;opacity:1}65%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.m-drop{transform-origin:208px 101px;animation:drop 4.8s ease-in-out infinite}@keyframes drop{0%{transform:scale(.3)}25%,32%{transform:none}38%{transform:scale(1.08,.92)}46%,85%{transform:none}100%{transform:scale(.3)}}
+.m-grow{animation:mgrow 6s ease-out infinite backwards;animation-delay:calc(var(--i)*.3s)}@keyframes mgrow{0%{transform:scale(0)}16%,85%{transform:none}100%{transform:scale(0)}}
+.m-pop{transform-origin:0 0;transform-box:border-box!important;animation:pop 6s ease-out infinite backwards;animation-delay:calc(var(--i)*.7s)}@keyframes pop{0%{opacity:0;transform:scale(.6)}12%,82%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+.m-tall{animation:tall 5.5s ease-in-out infinite}@keyframes tall{0%,8%,100%{transform:scale(.7)}55%,88%{transform:none}}
+.m-level{animation:level 5.5s ease-in-out infinite}@keyframes level{0%,8%,100%{transform:translateY(47px)}55%,88%{transform:none}}
+.m-ping{animation:ping 2.4s ease-out infinite}@keyframes ping{0%{opacity:.9;transform:none}80%,100%{opacity:0;transform:scale(2.8)}}
+.m-fall{animation:fall 5s ease-in infinite backwards;animation-delay:calc(var(--i)*.55s)}@keyframes fall{0%{opacity:0;transform:translateY(-70px)}12%{opacity:1}45%{opacity:1;transform:none}62%{opacity:1;transform:translateY(26px) scale(.7)}72%,100%{opacity:0;transform:translateY(34px) scale(.3)}}
+.m-glow{animation:glow 2.5s ease-in-out infinite}@keyframes glow{0%,100%{opacity:0}50%{opacity:.8}}
+.m-pore{animation:pore 5.5s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}@keyframes pore{0%,100%{transform:scale(.4)}50%,70%{transform:scale(1.12)}}
+.m-cap{animation:cap 2.4s ease-out infinite}@keyframes cap{0%,30%,100%{transform:none}12%{transform:scale(1.07)}}
+.m-high{animation:high 3s ease-in-out infinite}@keyframes high{0%,100%{transform:rotate(30deg)}45%{transform:rotate(72deg)}55%{transform:rotate(64deg)}70%{transform:rotate(70deg)}}
 .still .pic *{animation-play-state:paused!important}
 .condhead{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline}
 .pause{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;padding:6px 0}

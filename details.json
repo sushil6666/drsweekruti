@@ -36,6 +36,7 @@
       "text": "5:00 to 8:00 pm"
     }
   ],
+  "servicePictures": "moving",
   "conditions": [
     {
       "icon": "thyroid",

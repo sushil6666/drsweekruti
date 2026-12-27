@@ -45,6 +45,6 @@ After she approves, fill in `registration` and `whatsapp` (such as `91XXXXXXXXXX
 - No patient names, reports or messages, ever.
 - No patient testimonials, "best doctor" claims, before and after photos, or discount offers.
 
-The service photos are free stock photos from [Pexels](https://www.pexels.com/license/), loaded from its servers. Their numbers and photographers are in `details.json`. Before going live, save copies in `images/` so the site does not depend on another company.
+The service cards use moving pictures drawn for this site (`pictures.mjs`). Set `servicePictures` to `photos` in `details.json` to use still photos instead. Those are free stock photos from [Pexels](https://www.pexels.com/license/), loaded from its servers. Their numbers and photographers are in `details.json`. Before going live, save copies in `images/` so the site does not depend on another company.
 
 Details came from drsweekruti.in and the CARE Hospitals website in December 2026. The font is Anek Latin, under the licence in `fonts/`.
