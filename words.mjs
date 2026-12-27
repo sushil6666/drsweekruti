@@ -77,6 +77,7 @@ export const ODIA = {
   "Clinic visit": "କ୍ଲିନିକରେ", "Video consultation": "ଭିଡିଓରେ", "Patient's name": "ରୋଗୀଙ୍କ ନାମ",
   "Seen Dr. Jena before?": "ଆଗରୁ ଡା. ଜେନାଙ୍କୁ ଦେଖାଇଛନ୍ତି କି?", "No, first visit": "ନା, ପ୍ରଥମ ଥର", "Yes, follow-up visit": "ହଁ, ଦେଖାଇଛି",
   "WhatsApp number": "WhatsApp ନମ୍ବର", "Pay at the clinic": "କ୍ଲିନିକରେ ଫି ଦେବି", "Pay online now": "ଏବେ ଅନଲାଇନ୍‌ରେ ଦେବି",
+  "Skip to the main content": "ମୁଖ୍ୟ ବିଷୟକୁ ଯାଆନ୍ତୁ",
   "Your booking": "ଆପଣଙ୍କ ବୁକିଂ", "When": "ସମୟ", "Visit": "ସାକ୍ଷାତ", "Patient": "ରୋଗୀ", "WhatsApp": "WhatsApp", "Fee": "ଫି", "Enter the name": "ନାମ ଲେଖନ୍ତୁ", "Enter the number": "ନମ୍ବର ଲେଖନ୍ତୁ", "Press Verify": "ଯାଞ୍ଚ କରନ୍ତୁ", "pay online": "ଅନଲାଇନ୍‌ରେ ଦେବେ", "pay at the clinic": "କ୍ଲିନିକରେ ଦେବେ",
   "Verify": "ଯାଞ୍ଚ କରନ୍ତୁ", "Verified": "ଯାଞ୍ଚ ହୋଇଛି", "Confirm": "ନିଶ୍ଚିତ କରନ୍ତୁ", "Enter the 6-digit code": "6 ଅଙ୍କର କୋଡ୍ ଲେଖନ୍ତୁ", "Send a new code": "ନୂଆ କୋଡ୍ ପଠାନ୍ତୁ", "A new code is ready.": "ନୂଆ କୋଡ୍ ଆସିଛି।",
   "That code is not right. Check it and try again.": "କୋଡ୍ ଠିକ୍ ନୁହେଁ। ଦେଖି ପୁଣି ଲେଖନ୍ତୁ।", "Three wrong tries. Here is a new code.": "ତିନି ଥର ଭୁଲ୍ ହେଲା। ନୂଆ କୋଡ୍ ନିଅନ୍ତୁ।", "Verify your WhatsApp number first.": "ପ୍ରଥମେ ଆପଣଙ୍କ WhatsApp ନମ୍ବର ଯାଞ୍ଚ କରନ୍ତୁ।",

@@ -50,6 +50,16 @@ test("social and map links open her own pages in a new tab", async ({ site }) =>
   await expect(site.locator("footer a[target=_blank]")).toHaveAttribute("href", /google\.com\/maps/);
 });
 
+test("phone, landline and email can all be tapped", async ({ site }) => {
+  const links = await site.$$eval("footer dl a", a => a.map(x => x.getAttribute("href")));
+  expect(links).toEqual(["tel:+918093910044", "tel:+916742361347", "mailto:info@drsweekruti.in"]);
+});
+
+test("the first Tab offers a skip link that works", async ({ site }) => {
+  await site.keyboard.press("Tab"); const skip = site.locator(".skip"); await expect(skip).toBeFocused(); await expect(skip).toBeInViewport();
+  await site.keyboard.press("Enter"); await expect(site.locator("#main")).toBeFocused();
+});
+
 test("nothing is wider than the screen, in English and Odia", async ({ site }) => {
   const over = () => site.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(await over()).toBeLessThanOrEqual(0);

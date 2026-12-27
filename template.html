@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c7573">
 {{robots}}
 <link rel="icon" href="{{icon}}">
 <title>{{name}}, Endocrinologist in Bhubaneswar</title>
@@ -13,7 +13,7 @@
 :root{--teal:#0c7573;--deep:#0b3b3e;--tint:#e3f0f0;--pale:#f3f8f8;--ink:#10292c;--soft:#4c6467;--rule:#cbdcdc;--sun:#ffc94d}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;font:400 18px/1.55 "Anek Latin","Anek Odia","Nirmala UI","Segoe UI",sans-serif;color:var(--ink);background:#fff}
+body{margin:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);font:400 18px/1.55 "Anek Latin","Anek Odia","Nirmala UI","Segoe UI",sans-serif;color:var(--ink);background:#fff}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit;text-underline-offset:.2em}
@@ -21,7 +21,9 @@ h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;font-weight:700;letter-spac
 h2{font-size:clamp(30px,3.8vw,44px);line-height:1.1;font-weight:680;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:21px;line-height:1.3;font-weight:650}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.ask :focus-visible,footer :focus-visible{outline-color:var(--sun)}#main:focus,#done :focus{outline:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;background:var(--deep);color:#fff;border-radius:0 0 8px 8px;padding:12px 18px;font-weight:650}.skip:focus{top:0}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .lead{color:var(--soft);margin-top:12px;max-width:52ch}
 .demo{background:var(--sun);font-size:15px;padding:7px 0}
@@ -111,7 +113,7 @@ legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
 .opts small{display:block;font-size:15px;color:var(--soft)}
 .opts input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
 .opts input:checked+span small{color:#d9eeee}
-.opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.opts input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
 .opts input:disabled+span{color:#6b7f81;background:var(--pale);text-decoration:line-through}
 .slots span{padding:8px 12px}
 .paid{background:#fff;border-radius:10px;padding:16px 17px;margin-bottom:14px}.paid b{font-size:20px;display:block}.paid .btn{margin-top:12px}
@@ -202,13 +204,14 @@ footer dd{overflow-wrap:anywhere}
  header .wrap>.btn{display:none}.steps{gap:26px}.book,.two{gap:36px}
  .preview{padding:20px}#panel{position:static}
  footer{padding-bottom:104px}
- .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px;z-index:6}
+ .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
 }
 @media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px}.shot{height:178px;margin:-18px -18px 14px}.logo{width:40px;height:36px}header strong{font-size:17px;gap:8px;white-space:nowrap}header .wrap{gap:10px;padding:0 16px}header .btn{white-space:nowrap;padding:9px 13px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic *{animation:none!important}.pause{display:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main content</a>
 {{strip}}
 <header><div class="wrap">
   <strong>{{logo}}{{name}}</strong>
@@ -216,7 +219,7 @@ footer dd{overflow-wrap:anywhere}
   <button class="lang" id="lang" type="button" lang="or">ଓଡ଼ିଆ</button>
   <a class="btn" href="#book">Book a visit</a>
 </div></header>
-<main>
+<main id="main" tabindex="-1">
 <div class="hero"><div class="wrap">
   <div class="htext">
     <h1>Care for diabetes, thyroid and hormone conditions</h1>
@@ -325,7 +328,7 @@ footer dd{overflow-wrap:anywhere}
   <div class="two">
     <div><h2>Find the clinic</h2><address>{{address}}</address>
       <div class="act"><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query={{mapQuery}}">Get directions</a></div></div>
-    <dl><dt>Mobile</dt><dd><a href="tel:{{tel}}">{{phone}}</a></dd><dt>Landline</dt><dd>{{landline}}</dd><dt>Email</dt><dd>{{email}}</dd><dt>Closed</dt><dd>Sunday</dd></dl>
+    <dl><dt>Mobile</dt><dd><a href="tel:{{tel}}">{{phone}}</a></dd><dt>Landline</dt><dd><a href="tel:{{landlineTel}}">{{landline}}</a></dd><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd><dt>Closed</dt><dd>Sunday</dd></dl>
   </div>
   <p class="fine">In an emergency, call 108 or go to the nearest hospital. The information on this page is general and does not replace a consultation.</p>
 </div></footer>

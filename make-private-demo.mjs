@@ -11,7 +11,7 @@ const data = await c.subtle.encrypt({ name: "AES-GCM", iv }, key, readFileSync(p
 const b64 = u => Buffer.from(u).toString("base64");
 mkdirSync(out, { recursive: true });
 writeFileSync(out + "/index.html", `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Website sample</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Website sample</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;font:18px/1.5 "Segoe UI",system-ui,sans-serif;background:#e3f0f0;color:#10292c;padding:24px}form{display:none;max-width:22em}h1{font-size:26px;margin:0 0 6px}label{display:block;margin:0 0 14px}input,button{font:inherit;height:48px;border-radius:8px;border:1.5px solid #0c7573;padding:0 14px;box-sizing:border-box;width:100%}button{background:#0c7573;color:#fff;font-weight:600;margin-top:10px;cursor:pointer}#e{color:#a3172b;min-height:1.5em;margin:10px 0 0}</style></head>
 <body><p id="w">Opening the website sample</p><form id="f"><h1>Private website sample</h1><label for="c">Open the full link you were sent, or type the code here.</label><input id="c" autocomplete="off" autocapitalize="none"><button>Open the sample</button><p id="e" role="alert"></p></form>
 <script>

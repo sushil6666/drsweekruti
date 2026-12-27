@@ -21,7 +21,7 @@ const pic = ["jpg", "jpeg", "png", "webp"].map(x => `images/dr-jena.${x}`).find(
 const b64 = f => read(f).toString("base64");
 const v = {
   ...Object.fromEntries(Object.entries(d).filter(([, x]) => typeof x === "string").map(([k, x]) => [k, esc(x)])),
-  specialityLower: esc(d.speciality.toLowerCase()), tel: d.phone.replace(/\s/g, ""), mapQuery: encodeURIComponent(d.address),
+  specialityLower: esc(d.speciality.toLowerCase()), tel: d.phone.replace(/\s/g, ""), landlineTel: "+91" + d.landline.replace(/\D/g, "").replace(/^0/, ""), mapQuery: encodeURIComponent(d.address),
   font: "data:font/woff2;base64," + b64("fonts/anek-latin.woff2"),
   fontOdia: "data:font/woff2;base64," + b64("fonts/anek-odia.woff2"),
   odiaJson: JSON.stringify(ODIA).replace(/</g, "\\u003c"), prepJson: JSON.stringify(PREP).replace(/</g, "\\u003c"), prepareVideo: d.prepareVideo,
