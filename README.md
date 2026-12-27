@@ -35,7 +35,7 @@ To update it, run both commands, then commit and push:
 
 `node make-private-demo.mjs clinic.html private-demo/clinic YOUR-CODE`
 
-The clinic board, tracking, time slots and payment are samples. The fee in `details.json` (`sampleFee`) is not her real fee. When `live` is `true`, slots and payment are switched off until the real booking system and payment account exist. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
+The clinic board, tracking, WhatsApp OTP, time slots and payment are samples. The sample OTP is made in the page and proves nothing. The real OTP must be made, sent and checked on a server through the WhatsApp Business API. The fee in `details.json` (`sampleFee`) is not her real fee. When `live` is `true`, slots and payment are switched off until the real booking system and payment account exist. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
  **Never commit the code or the link.**
 
 ## Go live

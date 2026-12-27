@@ -25,7 +25,12 @@ const v = {
   education: d.education.map(row).join("\n      "),
   research: `<div><dt>Selected research</dt>${d.research.map(([a, b]) => `<dd>${esc(a)}. ${esc(b)}.</dd>`).join("")}</div>`,
   registrationText: d.registration ? esc(d.registration) : '<span class="todo">Number to be added by Dr. Jena</span>',
-  whatsappJson: JSON.stringify(d.live ? d.whatsapp : ""), sittingsJson: JSON.stringify(d.sittings), closedJson: JSON.stringify(d.closedDays), sampleJson: JSON.stringify(!d.live), slotMinutes: String(d.slotMinutes), fee: String(d.sampleFee) };
+  whatsappJson: JSON.stringify(d.live ? d.whatsapp : ""), sittingsJson: JSON.stringify(d.sittings), closedJson: JSON.stringify(d.closedDays), sampleJson: JSON.stringify(!d.live), 
+  how1: d.live ? "Pick a day and time below. WhatsApp opens with your message and a booking code, ready to send." : "Pick a time slot, then confirm your WhatsApp number with a 4-digit code.",
+  how2: d.live ? "The clinic replies with the same code to fix your visit. Ask them if you need to come fasting." : "Pay online and your slot is confirmed at once. Or pay at the clinic, and the front desk accepts your request.",
+  msgTitle: d.live ? "Your WhatsApp message to the clinic" : "The WhatsApp message you will get",
+  bookNote: d.live ? "This is a request. Your visit is fixed once the clinic replies with your code. Please share medical details and reports with the doctor, not in this message." : "Please share medical details and reports with the doctor, not here. This sample does not send messages, and your number stays in this browser tab.",
+  slotMinutes: String(d.slotMinutes), fee: String(d.sampleFee) };
 const fill = f => read(f, "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in v)) throw new Error("Missing: " + k); return v[k]; });
 writeFileSync("index.html", fill("template.html"));
 // The clinic board is a sample with invented patients. It must never go live without a login and a secure database.

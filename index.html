@@ -87,6 +87,10 @@ legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
 .opts input:disabled+span{color:#6b7f81;background:var(--pale);text-decoration:line-through}
 .slots span{padding:8px 12px}
 .paid{background:#fff;border-radius:10px;padding:16px 17px;margin-bottom:14px}.paid b{font-size:20px;display:block}.paid .btn{margin-top:12px}
+.otp{background:#dff5d8;border-radius:10px 10px 10px 2px;padding:10px 14px;margin:12px 0;line-height:1.45}.otp small{display:block;color:var(--soft);font-size:15px}
+.paid label{font-weight:600;display:block}.paid input{width:100%;height:50px;border:1.5px solid #86a0a2;border-radius:8px;padding:0 14px;font-size:22px;letter-spacing:.25em;margin-top:6px}
+.paid .bad{color:#a3172b;font-weight:600}.paid .again{border:0;background:none;padding:8px 0 0;text-decoration:underline;cursor:pointer;color:var(--soft)}
+.done .btn{margin-top:12px;background:var(--ink)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fields input,.fields select{width:100%;height:50px;border:1.5px solid #86a0a2;border-radius:8px;background:#fff;padding:0 12px}
 .err{color:#a3172b;font-weight:600;min-height:1.6em;margin-top:10px}
@@ -191,8 +195,8 @@ footer dd{overflow-wrap:anywhere}
 <section id="how" class="how"><div class="wrap">
   <h2>How an appointment works</h2>
   <ol class="steps">
-    <li><h3>Send a request</h3><p>Pick a day and time slot below, and pay online or at the clinic. WhatsApp opens with your message and booking code.</p></li>
-    <li><h3>Get a confirmation</h3><p>The clinic replies with the same code to fix your visit. Ask them if you need to come fasting.</p></li>
+    <li><h3>Send a request</h3><p>Pick a time slot, then confirm your WhatsApp number with a 4-digit code.</p></li>
+    <li><h3>Get a confirmation</h3><p>Pay online and your slot is confirmed at once. Or pay at the clinic, and the front desk accepts your request.</p></li>
     <li><h3>Visit the doctor</h3><p>Come to Satyam Hospital, or join by video, with your reports and medicines.</p></li>
   </ol>
 </div></section>
@@ -210,6 +214,7 @@ footer dd{overflow-wrap:anywhere}
       <div class="fields">
         <div><label class="lab" for="name">Patient's name</label><input id="name" autocomplete="name" required aria-describedby="err"></div>
         <div><label class="lab" for="seen">Seen Dr. Jena before?</label><select id="seen"><option value="First visit">No, first visit</option><option value="Follow-up visit">Yes, follow-up visit</option></select></div>
+        <div id="telset"><label class="lab" for="tel">WhatsApp number</label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10 digits" aria-describedby="err"></div>
       </div>
       <fieldset id="payset" style="margin-top:26px"><legend>Consultation fee, ₹500 (sample amount)</legend><div class="opts">
         <label><input type="radio" name="pay" value="clinic" checked><span>Pay at the clinic</span></label>
@@ -217,12 +222,12 @@ footer dd{overflow-wrap:anywhere}
       <p class="err" id="err" role="alert"></p>
     </div>
     <div class="preview">
-      <h3>Your WhatsApp message to the clinic</h3>
+      <h3>The WhatsApp message you will get</h3>
       <div class="msg" id="msg"></div>
       <div id="paybox"></div>
       <button class="btn" type="submit" id="go">Send on WhatsApp</button>
       <div id="done" role="status"></div>
-      <p class="note">This is a request. Your visit is fixed once the clinic replies with your code. Sending from your own WhatsApp shows the clinic your correct number. Please share medical details and reports with the doctor, not in this message.</p>
+      <p class="note">Please share medical details and reports with the doctor, not here. This sample does not send messages, and your number stays in this browser tab.</p>
     </div>
   </form>
 </div></section>
@@ -284,7 +289,7 @@ const dayAt = n => { const d = ist(); d.setUTCDate(d.getUTCDate()+n); return d; 
 const isClosed = d => CLOSED.includes(d.getUTCDay()) || LEAVE.includes(iso(d));
 const fmt = (d,o) => d.toLocaleDateString("en-IN",{...o,timeZone:"UTC"});
 const start = s => { const a = s.text.split(" to ")[0]; return /m$/.test(a) ? a : a + (s.from<12?" am":" pm"); };
-let pick = null, sent = false, paid = false;
+let pick = null, sent = false, paid = false, okTel = "", otp = "", tries = 0;
 // Short code that ties the WhatsApp message to the clinic's reply
 const newCode = () => "SJ-" + (1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000);
 let code = newCode();
@@ -324,46 +329,66 @@ function drawForm(){
   $("sits").replaceChildren(...SITTINGS.map((s,i)=>radio("sit",i,i===pick.sit,!hasFree(pick.day,i),s.name,s.text)));
   if(SAMPLE){ const list=freeSlots(pick.day,pick.sit); if(!list.some(s=>s.free && s.x===pick.slot)) pick.slot=list.find(s=>s.free).x;
     $("slots").replaceChildren(...list.map(s=>{ const l=radio("slot",s.x,s.x===pick.slot,!s.free,clock(s.x),""); if(!s.free) l.title="Not available"; return l; })); }
-  else { $("slotset").hidden = $("payset").hidden = true; }
+  else { $("slotset").hidden = $("payset").hidden = $("telset").hidden = true; }
   drawMsg();
 }
 const payWay = () => SAMPLE ? document.querySelector("[name=pay]:checked").value : "";
+const telNow = () => { const t=$("tel").value.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""); return /^[6-9]\d{9}$/.test(t) ? t : ""; };
+const when = () => fmt(dayAt(pick.day),{weekday:"long",day:"numeric",month:"long"})+", "+(SAMPLE?clock(pick.slot):SITTINGS[pick.sit].name.toLowerCase()+" ("+SITTINGS[pick.sit].text+")");
 function drawMsg(){
-  const s=SITTINGS[pick.sit], type=document.querySelector("[name=type]:checked").value, way=payWay();
-  $("msg").textContent = "Namaskar, I would like to request an appointment with Dr. Sweekruti Jena.\n\nBooking code: "+code+"\nPatient: "+($("name").value.trim()||"(name)")+"\n"+$("seen").value+", "+type.toLowerCase()+"\n"+fmt(dayAt(pick.day),{weekday:"long",day:"numeric",month:"long"})+", "+(SAMPLE?clock(pick.slot):s.name.toLowerCase()+" ("+s.text+")")
-    +(way?"\nFee: "+(way==="clinic"?"will pay at the clinic":paid?"paid online (sample)":"to be paid online"):"")+"\n\nPlease reply with this code to confirm.";
-  $("go").textContent = way==="online" && !paid ? "Continue to payment" : "Send on WhatsApp";
-  $("go").hidden = !!$("paybox").querySelector("button");
+  const type=document.querySelector("[name=type]:checked").value, who=$("name").value.trim()||"(name)", online=payWay()==="online";
+  const lines="Booking code: "+code+"\nPatient: "+who+"\n"+$("seen").value+", "+type.toLowerCase()+"\n"+when();
+  $("msg").textContent = !SAMPLE ? "Namaskar, I would like to request an appointment with Dr. Sweekruti Jena.\n\n"+lines+"\n\nPlease reply with this code to confirm."
+    : online ? "Namaskar, your visit to Dr. Sweekruti Jena is confirmed.\n\n"+lines+"\nFee: "+FEE+" paid online (sample)"
+    : "Namaskar, we have received your request to see Dr. Sweekruti Jena. The clinic will confirm it soon.\n\n"+lines+"\nFee: "+FEE+" to pay at the clinic (sample)";
+  $("go").textContent = !SAMPLE ? "Send on WhatsApp" : okTel ? (online && !paid ? "Continue to payment" : "Book this slot") : "Get code on WhatsApp";
+  $("go").hidden = SAMPLE && (sent || !!$("paybox").querySelector("button"));
+}
+function panel(title,text){ const box=document.createElement("div"), h=document.createElement("b"), p=document.createElement("p"); box.className="paid"; h.textContent=title; p.textContent=text; box.append(h,p); $("paybox").replaceChildren(box); return box; }
+function button(text,cls,fn){ const b=document.createElement("button"); b.type="button"; b.className=cls; b.textContent=text; b.onclick=fn; return b; }
+// Sample OTP: made and checked in this page. The real one must be made, sent and checked by the server
+function otpStep(note){
+  otp=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000); tries=0; const t=telNow();
+  const box=panel("Confirm your WhatsApp number","A 4-digit code goes to the number ending "+t.slice(-4)+".");
+  const m=document.createElement("p"), sm=document.createElement("small"); m.className="otp"; sm.textContent="Sample WhatsApp message. Nothing was sent."; m.append("Your code is "+otp+". Do not share it with anyone.",sm);
+  const l=document.createElement("label"), i=document.createElement("input"), e=document.createElement("p"); l.textContent="Enter the code"; i.id="otp"; i.inputMode="numeric"; i.autocomplete="one-time-code"; i.maxLength=4; l.append(i); e.className="bad"; e.setAttribute("role","alert"); e.textContent=note||"";
+  const check=()=>{ if(i.value.trim()===otp){ okTel=t; if(payWay()==="online") payStep(); else finish(); return; }
+    if(++tries>=3) return otpStep("Three wrong tries. Here is a new code."); e.textContent="That code is not right. Check it and try again."; i.select(); };
+  i.addEventListener("input",ev=>ev.stopPropagation()); i.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); check(); } });
+  box.append(m,l,e,button("Confirm number","btn",check),button("Send a new code","again",()=>otpStep("A new code is ready."))); drawMsg(); i.focus();
 }
 function payStep(){
-  const box=document.createElement("div"), h=document.createElement("b"), p=document.createElement("p"); box.className="paid";
-  h.textContent = paid ? FEE+" paid (sample)" : "Pay "+FEE+" online";
-  p.textContent = paid ? "No money was taken. Now send your request on WhatsApp." : "On the real site, UPI and card payment opens here through a secure payment company, and the fee goes to the clinic's account.";
-  box.append(h,p);
-  if(!paid){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent="Pretend to pay, no money is taken"; b.onclick=()=>{ paid=true; payStep(); drawMsg(); $("go").focus(); }; box.append(b); }
-  $("paybox").replaceChildren(box); drawMsg();
+  panel("Number confirmed. Pay "+FEE+" online","On the real site, UPI and card payment opens here through a secure payment company, and the fee goes to the clinic's account.")
+    .append(button("Pretend to pay, no money is taken","btn",()=>{ paid=true; finish(); })); drawMsg(); $("paybox").querySelector("button").focus();
+}
+function finish(){
+  const online=payWay()==="online", all=load("sampleBookings",[]);
+  all.push({code, name:$("name").value.trim().slice(0,60), last4:okTel.slice(-4), type:document.querySelector("[name=type]:checked").value, seen:$("seen").value, date:iso(dayAt(pick.day)), sit:pick.sit, slot:pick.slot, pay:payWay(), status:online?"booked":"requested"});
+  save("sampleBookings",all); sent=true; $("tcode").value=code; $("result").replaceChildren(); $("paybox").replaceChildren(); drawMsg();
+  const d=document.createElement("div"), h=document.createElement("b"), p=document.createElement("p"); d.className="done"; d.tabIndex=-1;
+  h.textContent = online ? "Booking confirmed: "+code : "Request sent: "+code;
+  p.textContent = online ? when()+". Number and payment confirmed (sample)." : when()+". Your number is confirmed. The clinic will accept the time, and you pay at the desk.";
+  d.append(h,p,button("Save it to WhatsApp","btn",()=>window.open("https://wa.me/?text="+encodeURIComponent($("msg").textContent),"_blank","noopener")));
+  $("done").replaceChildren(d); d.focus();
 }
 $("form").addEventListener("input",e=>{
   $("done").replaceChildren();
   const k=e.target.name;
-  if(sent){ sent=false; paid=false; code=newCode(); $("paybox").replaceChildren(); drawForm(); }
-  if(k==="pay"){ paid=false; $("paybox").replaceChildren(); }
+  if(sent){ sent=false; paid=false; code=newCode(); drawForm(); }
+  if(SAMPLE){ $("paybox").replaceChildren(); if(okTel && telNow()!==okTel) okTel=""; }
   if(k==="day"||k==="sit"||k==="slot"){ pick[k]=+e.target.value; drawForm(); document.querySelector("[name="+k+"]:checked").focus({preventScroll:true}); }
-  if(e.target.id==="name") $("err").textContent="";
+  if(e.target.id==="name"||e.target.id==="tel") $("err").textContent="";
   drawMsg(); });
 $("form").addEventListener("submit",e=>{ e.preventDefault();
   if(!$("name").value.trim()){ $("err").textContent="Enter the patient's name so the clinic knows who is coming."; $("name").focus(); return; }
-  if(payWay()==="online" && !paid){ payStep(); $("paybox").querySelector("button").focus(); return; }
+  if(SAMPLE){
+    if(!telNow()){ $("err").textContent="Enter a 10-digit WhatsApp number. For this sample, any number starting with 6 to 9 works."; $("tel").focus(); return; }
+    if(okTel!==telNow()) otpStep(); else if(payWay()==="online") payStep(); else finish();
+    return; }
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent($("msg").textContent),"_blank","noopener");
   sent = true;
-  if(SAMPLE){ const all=load("sampleBookings",[]);
-    if(!all.some(x=>x.code===code)) all.push({code, name:$("name").value.trim().slice(0,60), type:document.querySelector("[name=type]:checked").value, seen:$("seen").value, date:iso(dayAt(pick.day)), sit:pick.sit, slot:pick.slot, pay:payWay(), status:"requested"});
-    save("sampleBookings",all); }
-  $("tcode").value = code; $("result").replaceChildren();
   const d=document.createElement("div"), h=document.createElement("b"), t=document.createElement("p"); d.className="done";
-  h.textContent="Your booking code is "+code;
-  t.textContent = WHATSAPP ? "Send the message in WhatsApp. Your visit is confirmed when the clinic replies with this code."
-    : "Sample: send the message to yourself to try it. On the real site it goes to the clinic, and the visit is confirmed when they reply with this code.";
+  h.textContent="Your booking code is "+code; t.textContent="Send the message in WhatsApp. Your visit is confirmed when the clinic replies with this code.";
   d.append(h,t); $("done").replaceChildren(d); });
 const STEPS = ["Request sent","Confirmed by the clinic","Arrived at the clinic","With the doctor","Visit complete"];
 const AT = {requested:0,booked:1,arrived:2,"in":3,seen:4};
@@ -377,7 +402,7 @@ $("tform").addEventListener("submit",e=>{ e.preventDefault();
     else { if(b.token && b.status!=="seen") add("p","Token "+b.token+(b.status==="in"?". Please go in.":b.ahead?". "+b.ahead+(b.ahead===1?" patient":" patients")+" ahead of you.":". You are next."),"token");
       const ol=document.createElement("ol"); ol.className="trail"; STEPS.forEach((t,i)=>{ const li=document.createElement("li"); li.textContent=t; if(i<=AT[b.status]) li.className="ok"; if(i===AT[b.status]) li.setAttribute("aria-current","step"); ol.append(li); }); box.append(ol);
       if(b.pay) add("p",b.pay==="online"?"Fee: paid online (sample).":b.pay==="done"?"Fee: paid at the clinic.":"Fee: "+FEE+" to pay at the clinic (sample amount).");
-      if(b.status==="requested") add("p","Waiting for the clinic to reply on WhatsApp."); } }
+      if(b.status==="requested") add("p","Your number is confirmed. The clinic will accept your time soon."); } }
   $("result").replaceChildren(box); });
 if(SAMPLE && location.protocol!=="file:" && $("board")) $("board").hidden=false;
 drawDay(); drawForm(); setInterval(drawDay,60000);
