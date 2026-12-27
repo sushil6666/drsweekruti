@@ -49,7 +49,7 @@ header .btn{padding:10px 18px}header strong,header .btn{white-space:nowrap}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .photo{position:relative;height:520px;border-radius:220px 220px 0 0;background:#bfdedd;overflow:hidden;margin-top:48px}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
-.photo .ph{position:absolute;inset:0 0 72px;display:grid;place-content:center;text-align:center;color:var(--teal);padding:24px}
+.photo .ph{position:absolute;inset:0 0 72px;display:grid;place-content:center;text-align:center;color:var(--deep);padding:24px}
 .photo .ph b{font-size:120px;line-height:1;font-weight:700;letter-spacing:-.05em}
 
 .times{position:relative;margin-top:-64px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(11,59,62,.16);padding:26px 28px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;align-items:center}
@@ -372,9 +372,8 @@ function drawDay(){
   $("leave").textContent = off.length ? (odia?"ଛୁଟି: ":"On leave: ")+off.join(", ")+(odia?"":".") : "";
   $("day").replaceChildren(...SITTINGS.map((x,i)=>{
     const b = document.createElement("button"); b.type="button"; b.className="sit"+(i===nxt.sit?" next":"");
-    b.innerHTML = "<b>"+T(x.name)+"</b>"+T(x.text);
+    b.innerHTML = "<b>"+T(x.name)+"</b> "+T(x.text);
     b.disabled = nxt.day===0 && x.to<=h;
-    b.setAttribute("aria-label",odia?T(x.name)+", "+T(x.text):"Book "+x.name.toLowerCase()+", "+x.text);
     b.onclick = () => { pick = {day:nxt.day, sit:i}; drawForm(); $("book").scrollIntoView(); };
     return b; }));
 }

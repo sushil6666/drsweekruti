@@ -42,6 +42,15 @@ To update it, run both commands, then commit and push:
 The clinic board, tracking, WhatsApp OTP, time slots and payment are samples. The sample OTP is made in the page and proves nothing. The real OTP must be made, sent and checked on a server through the WhatsApp Business API. The fee in `details.json` (`sampleFee`) is not her real fee. When `live` is `true`, slots and payment are switched off until the real booking system and payment account exist. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
  **Never commit the code or the link.**
 
+## Test the website
+Uses [Playwright](https://github.com/microsoft/playwright). It checks booking, payment choices, the clinic board, tracking, Odia, links, screen sizes and accessibility.
+
+First time: `cd tests`, `npm install`, `npx playwright install`
+
+Every time, after `node build.mjs`: `cd tests`, `npm test`
+
+Set `ALL_BROWSERS=1` to add the Safari and Firefox engines. `npx playwright show-report` opens the results.
+
 ## Go live
 After she approves, fill in `registration` and `whatsapp` (such as `91XXXXXXXXXX`), set `live` to `true` and build. This removes the sample strip and lets search engines find the page. The build stops if either value is missing.
 

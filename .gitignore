@@ -2,3 +2,9 @@ node_modules/
 .DS_Store
 # Her photo and any build containing it stay out of git until she gives permission
 images/dr-jena.*
+
+# Test files made on each run
+tests/node_modules/
+tests/site/
+tests/test-results/
+tests/playwright-report/
