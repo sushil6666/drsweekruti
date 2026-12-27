@@ -25,7 +25,9 @@ A sample website prepared for Dr. Jena to review. It is **not her official websi
 - [ ] Photo: a file she has given, with her permission to use it
 
 ## Private demo
-`node make-private-demo.mjs index.html demo` makes a locked copy that opens only with a private link. Never commit the link, the code or the `demo` folder.
+Cloudflare publishes only the `private-demo` folder (see `wrangler.jsonc`). The page there is encrypted and opens only with a private link.
+
+To update it: `node make-private-demo.mjs index.html private-demo YOUR-CODE`, then commit and push. **Never commit the code or the link.**
 
 ## Go live
 After she approves, fill in `registration` and `whatsapp` (such as `91XXXXXXXXXX`), set `live` to `true` and build. This removes the sample strip and lets search engines find the page. The build stops if either value is missing.
