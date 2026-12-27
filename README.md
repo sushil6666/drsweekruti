@@ -1,0 +1,34 @@
+# Dr. Sweekruti Jena: website sample
+
+A sample website prepared for Dr. Jena to review. It is **not her official website** and is not approved by her yet. Do not host it publicly until she approves it.
+
+## Files
+| File | Purpose |
+|---|---|
+| `details.json` | All her details: timings, phone, address, conditions, education |
+| `template.html` | Page design |
+| `build.mjs` | Builds `index.html` from the two files above |
+| `index.html` | The finished page, one file, works offline |
+| `images/` | Put her photo here as `dr-jena.jpg` |
+
+## Change something
+1. Edit `details.json`.
+2. Run `node build.mjs`.
+3. Open `index.html`.
+
+## To confirm with Dr. Jena
+- [ ] Timings, clinic address and phone number
+- [ ] WhatsApp number for bookings
+- [ ] Medical registration number
+- [ ] Current position and memberships
+- [ ] Condition descriptions and "What to bring" text
+- [ ] Photo: a file she has given, with her permission to use it
+
+## Go live
+After she approves, fill in `registration` and `whatsapp` (such as `91XXXXXXXXXX`), set `live` to `true` and build. This removes the sample strip and lets search engines find the page. The build stops if either value is missing.
+
+## Rules for this repo
+- No patient names, reports or messages, ever.
+- No patient testimonials, "best doctor" claims, before and after photos, or discount offers.
+
+Details came from drsweekruti.in and the CARE Hospitals website in December 2026. The font is Anek Latin, under the licence in `fonts/`.

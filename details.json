@@ -1,0 +1,40 @@
+{
+  "live": false,
+  "name": "Dr. Sweekruti Jena",
+  "speciality": "Endocrinologist and diabetologist",
+  "qualifications": "MBBS, MD (Medicine), DM (Endocrinology)",
+  "registration": "",
+  "position": "Consultant Endocrinologist, CARE Hospitals, Bhubaneswar",
+  "clinic": "Satyam Hospital, Jayadev Vihar",
+  "address": "Satyam Hospital, N/5-121, Jayadev Vihar, Bhubaneswar 751015",
+  "phone": "+91 80939 10044",
+  "landline": "0674 236 1347",
+  "whatsapp": "",
+  "email": "info@drsweekruti.in",
+  "closedDays": [0],
+  "sittings": [
+    {"name": "Morning", "from": 8, "to": 9.5, "text": "8:00 to 9:30 am"},
+    {"name": "Afternoon", "from": 13.5, "to": 15.5, "text": "1:30 to 3:30 pm"},
+    {"name": "Evening", "from": 17, "to": 20, "text": "5:00 to 8:00 pm"}
+  ],
+  "conditions": [
+    {"icon": "drop", "title": "Diabetes", "text": "Type 1 and type 2 diabetes, and diabetes during pregnancy."},
+    {"icon": "thyroid", "title": "Thyroid", "text": "Underactive or overactive thyroid, and thyroid swelling."},
+    {"icon": "cycle", "title": "PCOS", "text": "Irregular periods, acne or excess hair growth linked to hormones."},
+    {"icon": "scale", "title": "Obesity", "text": "Assessment of weight gain, including hormonal causes."},
+    {"icon": "growth", "title": "Growth and puberty", "text": "Short stature in children, and early or delayed puberty."},
+    {"icon": "gland", "title": "Pituitary and adrenal", "text": "Pituitary tumours, adrenal disorders and resistant high blood pressure."},
+    {"icon": "bone", "title": "Bone and calcium", "text": "Osteoporosis and calcium disorders."}
+  ],
+  "education": [
+    ["DM (Endocrinology)", "SCB Medical College and Hospital, Cuttack, 2023"],
+    ["MD (Medicine)", "SCB Medical College and Hospital, Cuttack, 2020"],
+    ["MBBS", "SCB Medical College and Hospital, Cuttack, 2016. Gold medallist, with honours."]
+  ],
+  "memberships": "Endocrine Society of India, Odisha Endocrine Society, Indian Thyroid Society, Indian Society for Bone and Mineral Research, RSSDI, Indian Medical Association",
+  "research": [
+    ["The obese adrenals", "Journal of the Pakistan Medical Association, 2026"],
+    ["Platelet indices and glycaemic status", "Apollo Medicine, 2025"],
+    ["PCOS with and without polycystic ovary morphology", "Journal of Human Reproductive Sciences, 2023"]
+  ]
+}
