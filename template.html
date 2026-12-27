@@ -61,7 +61,27 @@ header .btn{padding:10px 18px}
 section{padding:84px 0}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .cards li{border:1px solid var(--rule);border-radius:12px;padding:24px 22px}
-.cards svg{width:44px;height:44px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:16px}
+.cards li{overflow:hidden}
+.pic{display:block;width:calc(100% + 44px);height:128px;margin:-24px -22px 18px;padding:14px 0;background:var(--tint)}
+.pic *{transform-box:fill-box;transform-origin:center}
+.f0{fill:#fff}.f1{fill:var(--teal)}.f3{fill:#a9d2d1}.f4{fill:var(--sun)}
+.l1,.l2,.l3,.l4{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4;stroke:var(--teal)}.l2{stroke:#8fbcbb;stroke-width:3}.l3{stroke:#8fbcbb;stroke-width:2;stroke-dasharray:4 5}.l4{stroke:#d99a12;stroke-width:3}
+/* Moving pictures */
+.beat{animation:beat 2.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.18)}}
+.draw{stroke-dasharray:100;animation:draw 5s ease-in-out infinite}@keyframes draw{0%{stroke-dashoffset:100}55%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.wingl{transform-origin:right center!important;animation:wing 3s ease-in-out infinite}.wingr{transform-origin:left center!important;animation:wing 3s ease-in-out infinite}@keyframes wing{50%{transform:scale(1.13,1.05)}}
+.out{animation:3s ease-out infinite}.o1{animation-name:outl}.o2{animation-name:outr}@keyframes outl{0%,20%{opacity:0;transform:none}45%{opacity:1}100%{opacity:0;transform:translate(-42px,-16px)}}@keyframes outr{0%,20%{opacity:0;transform:none}45%{opacity:1}100%{opacity:0;transform:translate(42px,-16px)}}
+.day{fill:#a9d2d1;animation:day 6s linear infinite;animation-delay:calc(var(--i)*.5s - 6s)}@keyframes day{0%,7%{fill:var(--teal);transform:scale(1.3)}16%,100%{fill:#a9d2d1;transform:none}}
+.spin{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.needle{transform-origin:center bottom!important;animation:needle 4.5s ease-in-out infinite}@keyframes needle{0%,100%{transform:rotate(58deg)}45%{transform:rotate(-8deg)}58%{transform:rotate(5deg)}68%,82%{transform:none}}
+.grow{transform-origin:center bottom!important;animation:grow 5s ease-in-out infinite}@keyframes grow{0%,8%,100%{transform:scale(.55)}60%,88%{transform:none}}
+.level{animation:level 5s ease-in-out infinite}@keyframes level{0%,8%,100%{transform:translateY(35px)}60%,88%{transform:none}}
+.sig{animation:2.8s ease-in infinite}.sl{animation-name:sigl}.sr{animation-name:sigr}@keyframes sigl{0%{opacity:0;transform:none}15%{opacity:1}45%{transform:translate(-8px,17px)}85%{opacity:1}100%{opacity:0;transform:translate(-34px,32px)}}@keyframes sigr{0%{opacity:0;transform:none}15%{opacity:1}45%{transform:translate(8px,17px)}85%{opacity:1}100%{opacity:0;transform:translate(34px,32px)}}
+.cap{animation:cap 2.8s ease-out infinite}@keyframes cap{0%,20%,100%{transform:none}8%{transform:scale(1.04,1.12)}}
+.fall{animation:fall 3.6s ease-in infinite;animation-delay:calc(var(--i)*.5s)}@keyframes fall{0%{opacity:0;transform:translateY(-44px)}20%{opacity:1}55%,80%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.still .pic *{animation-play-state:paused!important}
+.condhead{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline}
+.pause{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;padding:6px 0}
 .cards p{color:var(--soft);margin-top:6px;font-size:17px;line-height:1.45}
 .cards .ask{background:var(--deep);border-color:var(--deep);color:#fff;display:flex;flex-direction:column}
 .cards .ask p{color:#c4dcdc}
@@ -153,8 +173,8 @@ footer dd{overflow-wrap:anywhere}
  footer{padding-bottom:104px}
  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px;z-index:6}
 }
-@media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px;display:grid;grid-template-columns:44px 1fr;column-gap:16px}.cards svg{grid-row:1/3;margin:0}.cards .ask{display:block}.cards .ask a{display:inline-block}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:460px){.cards{grid-template-columns:1fr;gap:12px}.cards li{padding:18px}.pic{width:calc(100% + 36px);margin:-18px -18px 14px}.cards .ask a{display:inline-block}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic *{animation:none!important}.pause{display:none}}
 </style>
 </head>
 <body>
@@ -179,7 +199,7 @@ footer dd{overflow-wrap:anywhere}
 </div></div>
 
 <section id="conditions"><div class="wrap">
-  <h2>Conditions treated</h2>
+  <div class="condhead"><h2>Conditions treated</h2><button class="pause" id="pause" type="button">Pause the pictures</button></div>
   <ul class="cards">{{conditions}}
     <li class="ask"><h3>Not sure?</h3><p>Tell the clinic what is troubling you and they will guide you.</p><a href="tel:{{tel}}">Call {{phone}}</a></li>
   </ul>
@@ -396,6 +416,10 @@ $("tform").addEventListener("submit",e=>{ e.preventDefault();
       if(b.status==="requested") add("p","Your number is confirmed. The clinic will accept your time soon."); } }
   $("result").replaceChildren(box); });
 if(SAMPLE && location.protocol!=="file:" && $("board")) $("board").hidden=false;
+const cond=$("conditions"); let stopped=false;
+$("pause").onclick=()=>{ stopped=!stopped; cond.classList.toggle("still",stopped); $("pause").textContent=stopped?"Play the pictures":"Pause the pictures"; };
+// Rest the pictures while they are off screen, to save battery
+if("IntersectionObserver" in window) new IntersectionObserver(e=>cond.classList.toggle("still",stopped||!e[0].isIntersecting)).observe(cond);
 drawDay(); drawForm(); setInterval(drawDay,60000);
 </script>
 </body></html>
