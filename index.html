@@ -509,9 +509,9 @@ function drawPrep(){
 $("ptopics").addEventListener("change",e=>{ topic=+e.target.value; drawPrep(); document.querySelector("[name=topic]:checked").focus({preventScroll:true}); });
 $("psend").onclick=()=>{ const x=PREP[topic]; window.open("https://wa.me/?text="+encodeURIComponent(T("Before your visit")+": "+pt(x.t)+"\nDr. Sweekruti Jena\n\n"+T("Bring these")+":\n"+x.bring.map(b=>"* "+pt(b)).join("\n")+"\n\n"+T("Ask the clinic")+":\n"+pt(x.ask)+"\n\n"+T("Do not skip or stop a medicine before a visit unless your doctor tells you to.")),"_blank","noopener"); };
 // Videos: YouTube loads only after a tap. From a saved file, YouTube refuses to play inside the page, so open it instead
-document.querySelectorAll(".vid").forEach(v=>v.querySelector("button").onclick=()=>{ const id=v.dataset.v;
+document.querySelectorAll(".vid").forEach(v=>{ const cover=[...v.childNodes]; v.stop=()=>{ if(v.classList.contains("on")){ v.classList.remove("on"); v.replaceChildren(...cover); } }; v.querySelector("button").onclick=()=>{ const id=v.dataset.v;
   if(location.protocol==="file:") return window.open("https://www.youtube.com/shorts/"+id,"_blank","noopener");
-  const f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0"; f.title=v.nextElementSibling.textContent; f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.referrerPolicy="strict-origin-when-cross-origin"; v.classList.add("on"); v.replaceChildren(f); });
+  const f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0"; f.title=v.nextElementSibling.textContent; f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.referrerPolicy="strict-origin-when-cross-origin"; document.querySelectorAll(".vid").forEach(o=>o.stop()); v.classList.add("on"); v.replaceChildren(f); }; });
 // Swap every fixed piece of text that has an Odia version
 const EN=new WeakMap();
 function setLang(on){
