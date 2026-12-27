@@ -72,7 +72,7 @@ export const ODIA = {
   "Pay online and your slot is confirmed at once. Or pay at the clinic, and the front desk accepts your request.": "ଅନଲାଇନ୍‌ରେ ଫି ଦେଲେ ସମୟ ସଙ୍ଗେ ସଙ୍ଗେ ନିଶ୍ଚିତ ହେବ କିମ୍ବା କ୍ଲିନିକରେ ଫି ଦିଅନ୍ତୁ, ସେମାନେ ଆପଣଙ୍କ ଅନୁରୋଧ ଗ୍ରହଣ କରିବେ।",
   "Pick a day and time below. WhatsApp opens with your message and a booking code, ready to send.": "ତଳେ ଦିନ ଓ ସମୟ ବାଛନ୍ତୁ। ଆପଣଙ୍କ ବାର୍ତ୍ତା ଓ ବୁକିଂ କୋଡ୍ ସହ WhatsApp ଖୋଲିବ।",
   "The clinic replies with the same code to fix your visit. Ask them if you need to come fasting.": "କ୍ଲିନିକ ସେହି କୋଡ୍ ସହ ଉତ୍ତର ଦେଇ ସମୟ ନିଶ୍ଚିତ କରିବ। ଖାଲି ପେଟରେ ଆସିବା ଦରକାର କି, ସେମାନଙ୍କୁ ପଚାରନ୍ତୁ।",
-  "Come to Satyam Hospital, or join by video, with your reports and medicines.": "ରିପୋର୍ଟ ଓ ଔଷଧ ସହ ସତ୍ୟମ୍ ହସ୍ପିଟାଲ ଆସନ୍ତୁ, କିମ୍ବା ଭିଡିଓରେ ଯୋଗ ଦିଅନ୍ତୁ।",
+  "Come to Satyam Hospital, or join by video, with your reports and medicines.": "ରିପୋର୍ଟ ଓ ଔଷଧ ସହ ହସ୍ପିଟାଲ ଆସନ୍ତୁ, କିମ୍ବା ଭିଡିଓରେ ଯୋଗ ଦିଅନ୍ତୁ।",
   "Day": "ଦିନ", "Time of day": "ସମୟ", "Time slot": "ସମୟ ବାଛନ୍ତୁ", "Type of visit": "କିପରି ଦେଖାଇବେ",
   "Clinic visit": "କ୍ଲିନିକରେ", "Video consultation": "ଭିଡିଓରେ", "Patient's name": "ରୋଗୀଙ୍କ ନାମ",
   "Seen Dr. Jena before?": "ଆଗରୁ ଡା. ଜେନାଙ୍କୁ ଦେଖାଇଛନ୍ତି କି?", "No, first visit": "ନା, ପ୍ରଥମ ଥର", "Yes, follow-up visit": "ହଁ, ଦେଖାଇଛି",
