@@ -94,7 +94,7 @@ export const ODIA = {
   "Bring these": "ଏଗୁଡ଼ିକ ଆଣନ୍ତୁ", "Ask the clinic": "କ୍ଲିନିକକୁ ପଚାରନ୍ତୁ", "Send this list on WhatsApp": "ଏହି ତାଲିକା WhatsApp ରେ ପଠାନ୍ତୁ",
   "Watch: how to prepare for a diabetes visit": "ଭିଡିଓ: ମଧୁମେହ ଦେଖାଇବା ପୂର୍ବରୁ ପ୍ରସ୍ତୁତି",
   "Every visit": "ପ୍ରତିଥର", "First visit": "ପ୍ରଥମ ଥର", "Follow-up visit": "ପୁଣି ଦେଖାଇବା ସମୟରେ",
-  "Blood reports, scans and old prescriptions": "ରକ୍ତ ରିପୋର୍ଟ, ସ୍କାନ୍ ଓ ପୁରୁଣା ପ୍ରେସକ୍ରିପସନ୍", "Your medicines, or a photo of each strip": "ଆପଣଙ୍କ ଔଷଧ, କିମ୍ବା ପ୍ରତ୍ୟେକ ପତ୍ରର ଫଟୋ", "For a child, past height and weight records": "ପିଲାଙ୍କ ପାଇଁ ପୁରୁଣା ଉଚ୍ଚତା ଓ ଓଜନ ରେକର୍ଡ",
+  "Blood reports, scans and old prescriptions": "ରକ୍ତ ରିପୋର୍ଟ, ସ୍କାନ୍ ଓ ପୁରୁଣା ପ୍ରେସକ୍ରିପସନ୍", "Your medicines, or a photo of each strip": "ଆପଣ ସେବନ କରୁଥିବା ଔଷଧ, କିମ୍ବା ତାହାର ଫଟୋ", "For a child, past height and weight records": "ପିଲାଙ୍କ ପାଇଁ ପୁରୁଣା ଉଚ୍ଚତା ଓ ଓଜନ ରେକର୍ଡ",
   "Reports of any tests Dr. Jena asked for": "ଡା. ଜେନା କହିଥିବା ପରୀକ୍ଷାର ରିପୋର୍ଟ", "Home sugar readings, if you check them": "ଘରେ ସୁଗାର୍ ମାପୁଥିଲେ ତାହାର ରିଡିଂ", "Your last prescription": "ଶେଷ ପ୍ରେସକ୍ରିପସନ୍",
   "Do not skip or stop a medicine before a visit unless your doctor tells you to.": "ଡାକ୍ତର ନକହିଲେ ଆସିବା ପୂର୍ବରୁ କୌଣସି ଔଷଧ ବନ୍ଦ କରନ୍ତୁ ନାହିଁ।",
   "Learn from Dr. Jena": "ଡା. ଜେନାଙ୍କ ଭିଡିଓ ଦେଖନ୍ତୁ", "Short health videos from her YouTube channel.": "ତାଙ୍କ YouTube ଚ୍ୟାନେଲରୁ ଛୋଟ ସ୍ୱାସ୍ଥ୍ୟ ଭିଡିଓ।",
