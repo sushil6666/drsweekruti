@@ -42,7 +42,8 @@ const v = {
   msgTitle: d.live ? "Your WhatsApp message to the clinic" : "The WhatsApp message you will get",
   bookNote: d.live ? "This is a request. Your visit is fixed once the clinic replies with your code. Please share medical details and reports with the doctor, not in this message." : "Please share medical details and reports with the doctor, not here. This sample does not send messages, and your number stays in this browser tab.",
   slotMinutes: String(d.slotMinutes), fee: String(d.sampleFee) };
-const fill = f => read(f, "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in v)) throw new Error("Missing: " + k); return v[k]; });
+// The Odia full stop looks like a vowel sign when it touches the last letter, so it always gets a space that cannot break to a new line
+const fill = f => read(f, "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in v)) throw new Error("Missing: " + k); return v[k]; }).replace(/\s*\u0964/g, "\u00a0\u0964");
 writeFileSync("index.html", fill("template.html"));
 // The clinic board is a sample with invented patients. It must never go live without a login and a secure database.
 if (!d.live) writeFileSync("clinic.html", fill("board.html"));
