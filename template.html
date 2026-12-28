@@ -282,9 +282,9 @@ footer dd{overflow-wrap:anywhere}
     </div>
     <div class="preview" id="panel">
       <div id="sumwrap"><h3>Your booking</h3><dl id="sum"></dl></div>
-      <div id="paybox" lang="en"></div>
+      <div id="paybox"></div>
       <button class="btn" type="submit" id="go">Book this slot</button>
-      <div id="done" role="status" lang="en"></div>
+      <div id="done" role="status"></div>
       <div id="msgwrap" hidden><h3>{{msgTitle}}</h3><div class="msg" id="msg" lang="en"></div></div>
       <p class="note">{{bookNote}}</p>
     </div>
@@ -378,7 +378,7 @@ const fmt = (d,o) => d.toLocaleDateString("en-IN",{...o,timeZone:"UTC"});
 const start = s => { const a = s.text.split(" to ")[0]; return /m$/.test(a) ? a : a + (s.from<12?" am":" pm"); };
 // Language: English text is the key, words.mjs holds the Odia
 const ODIA = {{odiaJson}}, PREP = {{prepJson}}; let odia = false;
-const T = s => odia && ODIA[s] || s;
+const T = s => odia && ODIA[s] || s, TF = (s,v) => T(s).replace(/\{(\w+)\}/g,(_,k)=>v[k]);
 const DAYS = ["ରବିବାର","ସୋମବାର","ମଙ୍ଗଳବାର","ବୁଧବାର","ଗୁରୁବାର","ଶୁକ୍ରବାର","ଶନିବାର"], MONTHS = ["ଜାନୁଆରୀ","ଫେବୃଆରୀ","ମାର୍ଚ୍ଚ","ଅପ୍ରେଲ","ମଇ","ଜୁନ୍","ଜୁଲାଇ","ଅଗଷ୍ଟ","ସେପ୍ଟେମ୍ବର","ଅକ୍ଟୋବର","ନଭେମ୍ବର","ଡିସେମ୍ବର"];
 const dayName = d => odia ? DAYS[d.getUTCDay()] : fmt(d,{weekday:"long"}), dayMonth = (d,m) => odia ? d.getUTCDate()+" "+MONTHS[d.getUTCMonth()] : fmt(d,{day:"numeric",month:m});
 let pick = null, sent = false, paid = false, okTel = "", otp = "", tries = 0;
@@ -428,6 +428,8 @@ function drawForm(){
 const payWay = () => SAMPLE ? document.querySelector("[name=pay]:checked").value : "";
 const telNow = () => { const t=$("tel").value.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""); return /^[6-9]\d{9}$/.test(t) ? t : ""; };
 const when = () => fmt(dayAt(pick.day),{weekday:"long",day:"numeric",month:"long"})+", "+(SAMPLE?clock(pick.slot):SITTINGS[pick.sit].name.toLowerCase()+" ("+SITTINGS[pick.sit].text+")");
+// A day and time in the chosen language. The WhatsApp message itself stays in English, from when()
+const slotText = (d,sit,x) => odia ? dayName(d)+", "+dayMonth(d)+", "+(x!=null?T(SITTINGS[sit].name)+" "+clock(x).replace(/ .*/,""):T(SITTINGS[sit].text)) : fmt(d,{weekday:"long",day:"numeric",month:"long"})+", "+(x!=null?clock(x):SITTINGS[sit].text);
 // "Your booking": what has been chosen so far. The WhatsApp message shows only after booking
 function drawSum(){
   const tel=telNow(), row=(k,v,no)=>{ const d=document.createElement("div"), a=document.createElement("dt"), b=document.createElement("dd"); a.textContent=T(k); b.textContent=v; if(no) b.className="no"; d.append(a,b); return d; }, who=$("name").value.trim();
@@ -453,34 +455,38 @@ function drawMsg(){
 function panel(title,text){ const box=document.createElement("div"), h=document.createElement("b"), p=document.createElement("p"); box.className="paid"; h.textContent=title; p.textContent=text; box.append(h,p); $("paybox").replaceChildren(box); return box; }
 function button(text,cls,fn){ const b=document.createElement("button"); b.type="button"; b.className=cls; b.textContent=text; b.onclick=fn; return b; }
 // Sample OTP: made and checked in this page. The real one must be made, sent and checked by the server
-function otpStep(note){
-  otp=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000); tries=0; const t=telNow(), mk=(tag,text,cls)=>{ const n=document.createElement(tag); n.textContent=text; if(cls) n.className=cls; return n; };
-  const box=mk("div","","paid"), m=mk("p","Your code is "+otp+". Do not share it with anyone.","otp"), row=mk("div","","otpin"), l=mk("label",T("Enter the 6-digit code")), i=document.createElement("input"), e=mk("p",note?T(note):"","bad");
-  m.lang="en"; m.append(mk("small","Sample WhatsApp message to the number ending "+t.slice(-4)+". Nothing was sent."));
+function otpStep(note,keep){
+  if(!keep){ otp=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000); tries=0; } const t=telNow(), mk=(tag,text,cls)=>{ const n=document.createElement(tag); n.textContent=text; if(cls) n.className=cls; return n; };
+  const box=mk("div","","paid"), m=mk("p",TF("Your code is {code}. Do not share it with anyone.",{code:otp}),"otp"), row=mk("div","","otpin"), l=mk("label",T("Enter the 6-digit code")), i=document.createElement("input"), e=mk("p",note?T(note):"","bad");
+  m.append(mk("small",TF("Sample WhatsApp message to the number ending {last4}. Nothing was sent.",{last4:t.slice(-4)})));
   l.htmlFor=i.id="otp"; i.inputMode="numeric"; i.autocomplete="one-time-code"; i.maxLength=6; e.setAttribute("role","alert");
   const check=()=>{ if(i.value.trim()===otp){ okTel=t; telState(); drawMsg(); $("go").focus({preventScroll:true}); return; }
     if(++tries>=3) return otpStep("Three wrong tries. Here is a new code."); e.textContent=T("That code is not right. Check it and try again."); i.select(); };
   i.addEventListener("input",ev=>{ ev.stopPropagation(); if(i.value.trim()===otp) check(); }); i.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); check(); } });
   row.append(i,button(T("Confirm"),"btn",check)); box.append(m,l,row,e,button(T("Send a new code"),"again",()=>otpStep("A new code is ready.")));
-  $("otpbox").replaceChildren(box); $("telerr").textContent=""; i.focus();
+  $("otpbox").replaceChildren(box); $("telerr").textContent=""; if(!keep) i.focus();
 }
 // Shows "Verified" beside the number, or the Verify button when the number is new or changed
 function telState(){ const ok=!!okTel && telNow()===okTel; $("verify").hidden=ok; $("okmark").hidden=!ok; $("okmark").textContent=T("Verified"); if(ok) $("otpbox").replaceChildren(); }
 function verify(){ if(!telNow()){ $("telerr").textContent=T("Enter a 10-digit WhatsApp number. For this sample, any number starting with 6 to 9 works."); $("tel").focus(); return; } otpStep(); }
 $("verify").onclick=verify;
-function payStep(){
-  panel("Pay "+FEE+" online","On the real site, UPI and card payment opens here through a secure payment company, and the fee goes to the clinic's account.")
-    .append(button("Pretend to pay, no money is taken","btn",()=>{ paid=true; finish(); })); drawMsg(); $("paybox").querySelector("button").focus();
+function payStep(keep){
+  panel(TF("Pay {fee} online",{fee:FEE}),T("On the real site, UPI and card payment opens here through a secure payment company, and the fee goes to the clinic's account."))
+    .append(button(T("Pretend to pay, no money is taken"),"btn",()=>{ paid=true; finish(); })); drawMsg(); if(!keep) $("paybox").querySelector("button").focus();
 }
 function finish(){
   const online=payWay()==="online", all=load("sampleBookings",[]);
   all.push({code, name:$("name").value.trim().slice(0,60), last4:okTel.slice(-4), type:document.querySelector("[name=type]:checked").value, seen:$("seen").value, date:iso(dayAt(pick.day)), sit:pick.sit, slot:pick.slot, pay:payWay(), status:online?"booked":"requested"});
-  save("sampleBookings",all); sent=true; $("tcode").value=code; $("result").replaceChildren(); $("paybox").replaceChildren(); drawMsg();
+  save("sampleBookings",all); sent=true; $("tcode").value=code; $("result").replaceChildren(); $("paybox").replaceChildren(); drawMsg(); drawDone();
+  $("done").firstChild.focus({preventScroll:true}); $("panel").scrollIntoView({block:"start"});
+}
+function drawDone(){
+  const online=payWay()==="online", at=slotText(dayAt(pick.day),pick.sit,pick.slot);
   const d=document.createElement("div"), h=document.createElement("b"), p=document.createElement("p"); d.className="done"; d.tabIndex=-1;
-  h.textContent = online ? "Booking confirmed: "+code : "Request sent: "+code;
-  p.textContent = online ? when()+". Number and payment confirmed (sample)." : when()+". Your number is confirmed. The clinic will accept the time, and you pay at the desk.";
-  d.append(h,p,button("Save it to WhatsApp","btn",()=>window.open("https://wa.me/?text="+encodeURIComponent($("msg").textContent),"_blank","noopener")));
-  $("done").replaceChildren(d); d.focus({preventScroll:true}); $("panel").scrollIntoView({block:"start"});
+  h.textContent = TF(online ? "Booking confirmed: {code}" : "Request sent: {code}",{code});
+  p.textContent = TF(online ? "{when}. Number and payment confirmed (sample)." : "{when}. Your number is confirmed. The clinic will accept the time, and you pay at the desk.",{when:at});
+  d.append(h,p,button(T("Save it to WhatsApp"),"btn",()=>window.open("https://wa.me/?text="+encodeURIComponent($("msg").textContent),"_blank","noopener")));
+  $("done").replaceChildren(d);
 }
 $("form").addEventListener("input",e=>{
   $("done").replaceChildren();
@@ -499,22 +505,24 @@ $("form").addEventListener("submit",e=>{ e.preventDefault();
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent($("msg").textContent),"_blank","noopener");
   sent = true;
   const d=document.createElement("div"), h=document.createElement("b"), t=document.createElement("p"); d.className="done";
-  h.textContent="Your booking code is "+code; t.textContent="Send the message in WhatsApp. Your visit is confirmed when the clinic replies with this code.";
+  h.textContent=TF("Your booking code is {code}",{code}); t.textContent=T("Send the message in WhatsApp. Your visit is confirmed when the clinic replies with this code.");
   d.append(h,t); $("done").replaceChildren(d); });
 const STEPS = ["Request sent","Confirmed by the clinic","Arrived at the clinic","With the doctor","Visit complete"];
 const AT = {requested:0,booked:1,arrived:2,"in":3,seen:4};
-$("tform").addEventListener("submit",e=>{ e.preventDefault();
+$("tform").addEventListener("submit",e=>{ e.preventDefault(); drawTrack(); });
+function drawTrack(){
   const typed=$("tcode").value.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^(SJ)?/,"SJ-"), b=load("sampleBookings",[]).find(x=>x.code===typed);
   const box=document.createElement("div"); box.className="card";
   const add=(tag,text,cls)=>{ const n=document.createElement(tag); n.textContent=text; if(cls) n.className=cls; box.append(n); return n; };
-  if(!b){ add("h3","No booking found with this code"); add("p","Check the code in your WhatsApp message, or call the clinic."); }
-  else { const s=SITTINGS[b.sit]; add("h3",fmt(new Date(b.date+"T00:00:00Z"),{weekday:"long",day:"numeric",month:"long"})+", "+(b.slot!=null?clock(b.slot):s.text));
-    if(b.status==="missed") add("p","The clinic marked this visit as missed. Call the clinic to book again.");
-    else { if(b.token && b.status!=="seen") add("p","Token "+b.token+(b.status==="in"?". Please go in.":b.ahead?". "+b.ahead+(b.ahead===1?" patient":" patients")+" ahead of you.":". You are next."),"token");
-      const ol=document.createElement("ol"); ol.className="trail"; STEPS.forEach((t,i)=>{ const li=document.createElement("li"); li.textContent=t; if(i<=AT[b.status]) li.className="ok"; if(i===AT[b.status]) li.setAttribute("aria-current","step"); ol.append(li); }); box.append(ol);
-      if(b.pay) add("p",b.pay==="online"?"Fee: paid online (sample).":b.pay==="done"?"Fee: paid at the clinic.":"Fee: "+FEE+" to pay at the clinic (sample amount).");
-      if(b.status==="requested") add("p","Your number is confirmed. The clinic will accept your time soon."); } }
-  $("result").replaceChildren(box); });
+  if(!$("tcode").value.trim()) add("p",T("Enter your booking code."));
+  else if(!b){ add("h3",T("No booking found with this code")); add("p",T("Check the code in your WhatsApp message, or call the clinic.")); }
+  else { add("h3",slotText(new Date(b.date+"T00:00:00Z"),b.sit,b.slot));
+    if(b.status==="missed") add("p",T("The clinic marked this visit as missed. Call the clinic to book again."));
+    else { if(b.token && b.status!=="seen") add("p",TF("Token {n}. "+(b.status==="in"?"Please go in.":b.ahead?"{a} patient"+(b.ahead===1?"":"s")+" ahead of you.":"You are next."),{n:b.token,a:b.ahead}),"token");
+      const ol=document.createElement("ol"); ol.className="trail"; STEPS.forEach((t,i)=>{ const li=document.createElement("li"); li.textContent=T(t); if(i<=AT[b.status]) li.className="ok"; if(i===AT[b.status]) li.setAttribute("aria-current","step"); ol.append(li); }); box.append(ol);
+      if(b.pay) add("p",TF(b.pay==="online"?"Fee: paid online (sample).":b.pay==="done"?"Fee: paid at the clinic.":"Fee: {fee} to pay at the clinic (sample amount).",{fee:FEE}));
+      if(b.status==="requested") add("p",T("Your number is confirmed. The clinic will accept your time soon.")); } }
+  $("result").replaceChildren(box); }
 if(SAMPLE && location.protocol!=="file:" && $("board")) $("board").hidden=false;
 const cond=$("conditions"); let stopped=false;
 // The pause button is needed only when a drawing is showing in place of a photo
@@ -541,11 +549,13 @@ document.querySelectorAll(".vid").forEach(v=>{ const cover=[...v.childNodes]; v.
 const EN=new WeakMap();
 function setLang(on){
   odia=on; document.documentElement.lang=on?"or":"en"; document.body.classList.toggle("odia",on);
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#sum,#msg,#paybox,#otpbox,#okmark,#done,#result,.facts")?2:1});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.demo,#lang,#sum,#msg,#paybox,#otpbox,#okmark,#done,#result")?2:1});
   for(let n;n=w.nextNode();){ const en=EN.get(n)??n.nodeValue, k=en.trim(), fee=k.match(/^Consultation fee, (.+)$/), call=k.match(/^Call (\+.+)$/), o=n.parentElement.tagName==="H2"&&ODIA["H2 "+k]||ODIA[k]||(fee?"ପରାମର୍ଶ ଫି, "+fee[1]:call?"ଫୋନ୍ କରନ୍ତୁ "+call[1]:"");
     if(!o) continue; EN.set(n,en); n.nodeValue=on?en.replace(k,o):en; }
   $("lang").textContent=on?"English":"ଓଡ଼ିଆ"; $("lang").lang=on?"en":"or"; $("err").textContent=$("cerr").textContent=""; $("cans").replaceChildren(); cLabel();
   $("pause").textContent=T(stopped?"Play the pictures":"Pause the pictures"); drawDay(); drawForm(); drawPrep(); telState();
+  // Steps already on screen change language too, without losing the code or the booking
+  $("tel").placeholder=T("10 digits"); if($("otpbox").firstChild) otpStep("",true); if($("paybox").firstChild) payStep(true); if(SAMPLE && sent) drawDone(); if($("result").firstChild) drawTrack();
 }
 $("lang").onclick=()=>setLang(!odia);
 // Message button: answers timings and address at once, anything else goes to WhatsApp

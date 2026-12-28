@@ -136,6 +136,20 @@ test("leave marked on the board closes that day on the website", async ({ site }
   await site.goBack(); await expect(site.locator("#leave")).toContainText("29 December"); await expect(site.locator("#days")).not.toContainText("29 Dec");
 });
 
+test("booking, payment and tracking stay in Odia, and switch back", async ({ site }) => {
+  const english = async id => (await site.locator(id).innerText()).replace(/WhatsApp|SJ-\d+|UPI|HbA1c/g, "").match(/[A-Za-z]{2,}/g);
+  await site.locator("#lang").click(); await expect(site.locator("#tel")).toHaveAttribute("placeholder", /[\u0b00-\u0b7f]/);
+  await site.locator("#name").fill("ରମା"); await site.locator("#tel").fill("9876543210"); await site.locator("#verify").click();
+  expect(await english("#otpbox")).toBeNull(); const code = (await site.locator("#otpbox .otp").innerText()).match(/\d{6}/)[0];
+  await site.locator("#lang").click(); expect(await sent(site)).toBe(code); await site.locator("#lang").click();
+  await site.locator("#otp").fill(code); await expect(site.locator("#okmark")).toBeVisible();
+  await site.locator("#payset label").nth(1).click(); await site.locator("#go").click(); expect(await english("#paybox")).toBeNull();
+  await site.locator("#paybox button").click(); expect(await english("#done")).toBeNull(); await expect(site.locator("#done")).toContainText("ସୋମବାର, 28 ଡିସେମ୍ବର");
+  await site.locator("#tform button").click(); expect(await english("#result")).toBeNull();
+  await site.locator("#lang").click(); await expect(site.locator("#done")).toContainText("Booking confirmed"); await expect(site.locator("#result")).toContainText("Confirmed by the clinic");
+  await site.locator("#tcode").fill(""); await site.locator("#tform button").click(); await expect(site.locator("#result")).toHaveText("Enter your booking code.");
+});
+
 test("the visit list changes with the concern", async ({ site }) => {
   const first = await site.locator("#plist").innerText(); await site.locator("#ptopics label", { hasText: "Thyroid" }).click();
   await expect(site.locator("#plist")).toContainText("TSH"); expect(await site.locator("#plist").innerText()).not.toBe(first);
