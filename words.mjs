@@ -139,5 +139,6 @@ export const ODIA = {
   "DM (Endocrinology)": "DM (ଏଣ୍ଡୋକ୍ରାଇନୋଲୋଜି)", "MD (Medicine)": "MD (ମେଡିସିନ୍)",
   "SCB Medical College and Hospital, Cuttack, 2023": "ଏସ୍‌ସିବି ମେଡିକାଲ୍ କଲେଜ ଓ ହସ୍ପିଟାଲ୍, କଟକ, 2023", "SCB Medical College and Hospital, Cuttack, 2020": "ଏସ୍‌ସିବି ମେଡିକାଲ୍ କଲେଜ ଓ ହସ୍ପିଟାଲ୍, କଟକ, 2020",
   "SCB Medical College and Hospital, Cuttack, 2016. Gold medallist, with honours.": "ଏସ୍‌ସିବି ମେଡିକାଲ୍ କଲେଜ ଓ ହସ୍ପିଟାଲ୍, କଟକ, 2016। ଅନର୍ସ ସହ ଉତ୍ତୀର୍ଣ୍ଣ ଓ ସ୍ୱର୍ଣ୍ଣପଦକ ପ୍ରାପ୍ତ।",
+  "Publications": "ଗବେଷଣା ପ୍ରକାଶନ",
   "Medical registration": "ଡାକ୍ତରୀ ପଞ୍ଜୀକରଣ ନମ୍ବର", "Number to be added by Dr. Jena": "ଡା. ଜେନା ପଞ୍ଜୀକରଣ ନମ୍ବର ଯୋଡ଼ିବେ।", "Member of": "ନିମ୍ନଲିଖିତ ସଂଗଠନର ସଦସ୍ୟା",
 };

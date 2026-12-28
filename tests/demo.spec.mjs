@@ -38,6 +38,11 @@ test("all 12 services and 3 videos are there", async ({ site }) => {
   await expect(site.locator(".vids li")).toHaveCount(3);
 });
 
+test("three publications follow the education", async ({ site }) => {
+  await expect(site.locator(".pubs dd")).toHaveCount(3); await expect(site.locator(".pubs dt")).toHaveText("Publications");
+  await site.locator("#lang").click(); await expect(site.locator(".pubs dt")).toHaveText("ଗବେଷଣା ପ୍ରକାଶନ");
+});
+
 test("every link inside the page has a target", async ({ site }) => {
   const missing = await site.$$eval("a[href^='#']", a => a.map(x => x.getAttribute("href")).filter(h => !document.querySelector(h)));
   expect(missing).toEqual([]);

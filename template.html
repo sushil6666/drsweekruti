@@ -172,7 +172,7 @@ legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
 .facts{margin-top:26px}
 .facts div{padding:13px 0;border-top:1px solid var(--rule)}
 .facts dt{font-weight:650}
-.facts dd{color:var(--soft)}
+.facts dd{color:var(--soft)}.pubs dd+dd{margin-top:8px}
 .todo{background:var(--sun);color:var(--ink);padding:1px 7px;border-radius:4px}
 .checks h3{margin:28px 0 8px}
 .checks li{padding:7px 0 7px 30px;position:relative}
@@ -329,9 +329,9 @@ footer dd{overflow-wrap:anywhere}
     <dl class="facts">
       <div><dt>Position</dt><dd>{{position}}</dd></div>
       {{education}}
+      {{research}}
       <div><dt>Medical registration</dt><dd>{{registrationText}}</dd></div>
       <div><dt>Member of</dt><dd>{{memberships}}</dd></div>
-      {{research}}
     </dl>
   </div>
 </div></section>

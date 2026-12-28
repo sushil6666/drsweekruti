@@ -25,7 +25,7 @@
     }
   ],
   "servicePictures": "moving",
-  "showResearch": false,
+  "showResearch": true,
   "social": {
     "YouTube": "https://www.youtube.com/@Dr.SweekrutiJena",
     "Instagram": "https://www.instagram.com/drsweekrutijena",
@@ -200,15 +200,15 @@
   "memberships": "Endocrine Society of India, Odisha Endocrine Society, Indian Thyroid Society, Indian Society for Bone and Mineral Research, RSSDI, Indian Medical Association",
   "research": [
     [
-      "The obese adrenals",
+      "The Obese Adrenals",
       "Journal of the Pakistan Medical Association, 2026"
     ],
     [
-      "Platelet indices and glycaemic status",
+      "Platelet Indices as Predictors of Glycaemic Status and Complications in Diabetes Mellitus",
       "Apollo Medicine, 2025"
     ],
     [
-      "PCOS with and without polycystic ovary morphology",
+      "Variation in Clinical Presentation, Metabolic Profile, Hormonal Parameters and Inflammatory Markers in Polycystic Ovary Syndrome Women with and without Polycystic Ovary Morphology Appearance",
       "Journal of Human Reproductive Sciences, 2023"
     ]
   ]

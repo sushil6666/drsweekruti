@@ -33,7 +33,7 @@ const v = {
   photo: pic ? `<img src="data:image/${pic.endsWith("png") ? "png" : pic.endsWith("webp") ? "webp" : "jpeg"};base64,${b64(pic)}" alt="${esc(d.name)}">` : d.live ? "" : '<div class="ph"><b>SJ</b>Your photo goes here</div>',
   conditions: d.conditions.map(c => `\n    <li><div class="shot"><svg class="pic" viewBox="0 0 320 200" aria-hidden="true">${PICS[c.icon]}</svg>${shot(c.photo)}</div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`).join(""),
   education: d.education.map(row).join("\n      "),
-  research: !d.showResearch ? "" : `<div><dt>Selected research</dt>${d.research.map(([a, b]) => `<dd>${esc(a)}. ${esc(b)}.</dd>`).join("")}</div>`,
+  research: !d.showResearch ? "" : `<div class="pubs"><dt>Publications</dt>${d.research.map(([a, b]) => `<dd lang="en">${esc(a)}. <i>${esc(b)}</i></dd>`).join("")}</div>`,
   registrationText: d.registration ? esc(d.registration) : '<span class="todo">Number to be added by Dr. Jena</span>',
   whatsappJson: JSON.stringify(d.live ? d.whatsapp : ""), sittingsJson: JSON.stringify(d.sittings), closedJson: JSON.stringify(d.closedDays), sampleJson: JSON.stringify(!d.live), 
   logo: LOGO, icon: "data:image/svg+xml," + encodeURIComponent(LOGO.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace("<path ", '<path fill="#0053ff" ')),

@@ -69,7 +69,7 @@ After she approves, fill in `registration` and `whatsapp` (such as `91XXXXXXXXXX
 - No patient names, reports or messages, ever.
 - No patient testimonials, "best doctor" claims, before and after photos, or discount offers.
 
-Her videos play from YouTube only after a visitor taps them. Set `showResearch` to `true` in `details.json` to show her research papers.
+Her videos play from YouTube only after a visitor taps them. Set `showResearch` to `false` in `details.json` to hide her publications.
 
 The service cards use moving pictures drawn for this site (`pictures.mjs`). Set `servicePictures` to `photos` in `details.json` to use still photos instead. Those are free stock photos from [Pexels](https://www.pexels.com/license/), loaded from its servers. Their numbers and photographers are in `details.json`. Before going live, save copies in `images/` so the site does not depend on another company.
 
