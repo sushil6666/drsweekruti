@@ -572,7 +572,7 @@ $("csend").onclick=()=>{ const m=$("cmsg").value.trim(); $("cerr").textContent=m
 $("cnote").hidden=!SAMPLE;
 // The fixed phone buttons step aside while the booking form is on screen
 if("IntersectionObserver" in window) new IntersectionObserver(e=>[document.querySelector(".bar"),cbtn].forEach(x=>x.classList.toggle("off",e[0].isIntersecting)),{rootMargin:"-35% 0px -20% 0px"}).observe($("form"));
-if(!SAMPLE) $("panel").prepend($("msgwrap"));
+if(!SAMPLE){ $("panel").prepend($("msgwrap")); $("track").hidden=true; } // tracking needs the real booking system
 drawPrep(); drawDay(); drawForm(); setInterval(drawDay,60000);
 </script>
 </body></html>

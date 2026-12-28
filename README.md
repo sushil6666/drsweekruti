@@ -8,7 +8,7 @@ A sample website prepared for Dr. Jena to review. It is **not her official websi
 | `details.json` | All her details: timings, phone, address, conditions, education |
 | `template.html` | Page design |
 | `board.html` | Clinic board design (sample, invented patients) |
-| `words.mjs` | Odia text and the "Before your visit" lists |
+| `words.mjs` | Odia text, and the "Before your visit" lists in both languages |
 | `pictures.mjs` | Moving pictures |
 | `build.mjs` | Builds `index.html` and `clinic.html` from the files above |
 | `index.html` | The finished page, one file, works offline |
@@ -18,6 +18,16 @@ A sample website prepared for Dr. Jena to review. It is **not her official websi
 1. Edit `details.json`.
 2. Run `node build.mjs`.
 3. Open `index.html`.
+
+## Odia text
+- The English sentence is the key in `ODIA`. If you change an English sentence, change its key too, or the page shows English.
+- Words in braces, such as `{code}` or `{when}`, are filled in by the page. Keep them as they are.
+- Type the Odia full stop as usual. The build adds the space before it.
+- Compare medical lines with the English word by word. An earlier line said only "do not stop" a medicine, and had lost "do not skip".
+- The sample WhatsApp message, the sample notices and the names of medical societies stay in English.
+
+## Message button
+The round button at the bottom right shows timings and address at once. Other questions open WhatsApp. In the sample, WhatsApp asks which chat to use. When `whatsapp` is filled and `live` is `true`, it opens the clinic's chat.
 
 ## To confirm with Dr. Jena
 - [ ] Timings, clinic address and phone number
@@ -39,12 +49,12 @@ To update it, run both commands, then commit and push:
 
 `node make-private-demo.mjs clinic.html private-demo/clinic YOUR-CODE`
 
-The clinic board, tracking, WhatsApp OTP, time slots and payment are samples. The sample OTP is made in the page and proves nothing. The real OTP must be made, sent and checked on a server through the WhatsApp Business API. The fee in `details.json` (`sampleFee`) must be confirmed by her before going live. When `live` is `true`, slots and payment are switched off until the real booking system and payment account exist. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
+The clinic board, tracking, WhatsApp OTP, time slots and payment are samples. The sample OTP is made in the page and proves nothing. The real OTP must be made, sent and checked on a server through the WhatsApp Business API. The fee in `details.json` (`sampleFee`) must be confirmed by her before going live. When `live` is `true`, slots, payment and appointment tracking are switched off until the real booking system and payment account exist. Test bookings stay in one browser tab. The real versions need a staff login, a secure database and longer booking codes.
 
 **Never commit the code or the link.**
 
 ## Test the website
-Uses [Playwright](https://github.com/microsoft/playwright). It checks booking, payment choices, the clinic board, tracking, Odia, links, screen sizes and accessibility.
+Uses [Playwright](https://github.com/microsoft/playwright). It checks booking in English and Odia, payment choices, the clinic board, tracking, the message button, links, screen sizes and accessibility.
 
 First time: `cd tests`, `npm install`, `npx playwright install`
 
